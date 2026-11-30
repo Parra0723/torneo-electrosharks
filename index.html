@@ -1567,6 +1567,13 @@ function zoom() {
 function reloj() { $("#reloj").textContent = new Date().toLocaleTimeString("es-VE", { hour: "numeric", minute: "2-digit" }); }
 const relojT = setInterval(reloj, 20000);
 window.addEventListener("resize", zoom);
+/* Safari en iPhone ignora touch-action en algunos casos: el segundo toque rápido no hace zoom, pero sí cuenta como toque */
+let ultimoToque = 0;
+document.addEventListener("touchend", ev => {
+  const ahora = Date.now(), t = ev.target;
+  if (ahora - ultimoToque < 350 && ev.touches.length === 0 && !t.closest("input,textarea,select,[contenteditable]")) { ev.preventDefault(); t.click?.(); }
+  ultimoToque = ahora;
+}, { passive: false });
 document.fonts?.ready.then(zoom);
 document.fonts?.addEventListener?.("loadingdone", zoom);
 
