@@ -764,7 +764,7 @@ const T = (() => {
     if (f.id === "ligafinal") return { F: [s[0], s[1]], P3: [s[2], s[3]] };
     if (f.id === "g8") { const [A, B] = info.tablas.map(t => t.filas.map(x => x.id)); return { SF1: [A[0], B[1]], SF2: [B[0], A[1]] }; }
     if (f.tipo === "doble") return { W1: [s[0], s[1]], W2: [s[2], s[3]], W3: [s[4], s[5]], W4: [s[6], s[7]] };
-    const c = cruces(info.semillas, f.id === "12");
+    const c = cruces(info.semillas, false);
     return Object.fromEntries(["QF1", "QF2", "QF3", "QF4"].map(k => [k, [c[k][0].id, c[k][1].id]]));
   }
 
