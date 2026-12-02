@@ -1,6 +1,16 @@
 # Torneo FIFA 2v2 · ElectroSharks
 
-Página para organizar un torneo de FIFA 2v2 en PS5 con 3 consolas: 16, 20 o 24 dúos, grupos de 4 y luego cuartos, semis, tercer puesto y final.
+Página para organizar un torneo de FIFA 2v2 en PS5 con 2 o 3 consolas (se elige al crear el torneo).
+
+**Formatos**
+
+| Dúos | Formatos |
+|---|---|
+| 6 a 9 | Todos contra todos y semifinales (con tercer puesto y final a la vez) · Todos contra todos y final directa (final y tercer puesto a la vez) |
+| 8 | Además: 2 grupos de 4 con semifinales cruzadas · Eliminación doble (llave de ganadores y de perdedores, sin revancha) |
+| 16, 20, 24 | Grupos de 4 y cuartos de final, semifinales, tercer puesto y final |
+
+Al escribir la lista, el panel muestra cuánto dura cada formato con las consolas elegidas. La pantalla grande muestra un marcador por consola, en vivo.
 
 ## Links
 
@@ -12,14 +22,6 @@ Cambia `USUARIO` y `REPO` por los tuyos.
 | Pantalla grande (televisor o proyector) | `https://USUARIO.github.io/REPO/#pantalla` |
 | Ayudantes (celular) | `https://USUARIO.github.io/REPO/#ayudante` |
 | Organizador | `https://USUARIO.github.io/REPO/#organizar` |
-| Inscripciones y pagos (FIFA y Rocket League) | `https://USUARIO.github.io/REPO/inscripciones.html` |
-
-## Inscripciones (`inscripciones.html`)
-
-Lleva quién se inscribió, en qué torneo, con qué dúo, cuánto pagó y cómo (dólares o bolívares). Los datos se guardan **solo en el navegador donde la abres**, no en Firebase ni en este repositorio, así que nadie más los ve.
-
-- Para pasar los datos a otro teléfono o computadora: *Ajustes → Descargar copia de seguridad* en el primero y *Recuperar una copia de seguridad* en el otro.
-- Descarga una copia de vez en cuando: si se borran los datos del navegador, se pierden.
 
 La pantalla grande se ajusta sola al tamaño del televisor o proyector, sin barras de desplazamiento. Ábrela en pantalla completa (F11).
 
@@ -31,8 +33,7 @@ La pantalla grande se ajusta sola al tamaño del televisor o proyector, sin barr
 
 ## Archivos
 
-- `index.html`: toda la página del torneo.
-- `inscripciones.html`: inscripciones y pagos.
+- `index.html`: toda la página.
 - `assets/`: logo, íconos de la pestaña, la imagen que aparece al compartir el link y el logo de los PDF.
 - `config.js`: los datos de tu proyecto de Firebase. **Es lo único que tienes que editar.**
 - `firestore.rules`: reglas de seguridad para pegar en Firebase (con tus claves).

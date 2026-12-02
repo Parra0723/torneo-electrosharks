@@ -250,6 +250,33 @@ tr.corte td{border-bottom:2px dashed var(--b2)}
 .campeon .lbl{font-stretch:125%;font-weight:900;font-style:italic;font-size:18px;color:var(--mut)}
 .campeon b{font-stretch:125%;font-weight:900;font-style:italic;font-size:34px;line-height:1.05}
 .campeon.off .copa{opacity:.35}
+.brh.c3,.br.c3{grid-template-columns:repeat(3,minmax(0,1fr));min-width:720px}
+.llave-final{display:grid;justify-items:center;gap:22px;max-width:460px;margin:18px auto 0}
+.llave-final .ko{width:100%}.lf-p3{width:100%}
+.llave-dbl{display:grid;gap:12px}
+.llave-dbl .campeon{margin-bottom:6px}
+.dbl-t{margin:10px 0 0;font-size:20px}
+.dbl-fila{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:start}
+.dbl-col h4{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--mut)}
+.dbl-cajas{display:grid;gap:10px}
+.dbl-col.doble{grid-column:span 2}.dbl-col.doble .dbl-cajas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dbl-col .ko .kh{padding:6px 10px;font-size:12px}.dbl-col .ko .kr{padding:6px 10px;min-height:38px;font-size:15px}.dbl-col .ko .kr b{font-size:20px}
+@media(max-width:900px){.dbl-fila{grid-template-columns:repeat(2,minmax(0,1fr))}.dbl-col.doble{grid-column:1/-1}}
+@media(max-width:560px){.dbl-fila{grid-template-columns:1fr}.dbl-col.doble .dbl-cajas{grid-template-columns:1fr}}
+body[data-vista=pantalla] .dbl-fila{grid-template-columns:repeat(5,minmax(0,1fr))}
+body[data-vista=pantalla] .dbl-col.doble{grid-column:span 2}
+body[data-vista=pantalla] .dbl-col.doble .dbl-cajas{grid-template-columns:repeat(2,minmax(0,1fr))}
+fieldset.formatos,fieldset.consolas{margin:0;padding:0;border:0;display:grid;gap:8px;min-width:0}
+fieldset.consolas{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
+fieldset.consolas legend{float:left;width:100%}
+fieldset legend{padding:0;margin-bottom:8px;font-weight:700;font-size:15px}
+label.fmt{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:12px;padding:12px 14px;border:1px solid var(--b2);border-radius:12px;background:var(--s1);cursor:pointer;font-weight:500}
+label.fmt:has(input:checked){border-color:var(--voltio-t);box-shadow:0 0 0 1px var(--voltio-t)}
+label.fmt input{width:20px;height:20px;min-height:0;margin:2px 0 0;padding:0;accent-color:var(--voltio)}
+label.fmt span{display:grid;gap:4px}
+label.fmt small{font-size:14px;color:var(--mut);font-weight:500}
+label.fmt small.ok{color:var(--ok)}label.fmt small.mal{color:var(--carmesi-t)}
+label.fmt.chica{align-items:center}
 .llave-mov{display:none}
 .llave-mov h3{margin-bottom:10px}
 .kos{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
@@ -405,7 +432,17 @@ body[data-vista=pantalla] .pie,body[data-vista=pantalla] .nav-adm,body[data-vist
 .kz .pts .pt{padding:8px 14px}
 .kz .sec-h{margin-bottom:12px}
 .kz .pts .pt{background:var(--s1)}
-.kz-ko .bugs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kz-ko .bugs{grid-template-columns:repeat(var(--nc,3),minmax(0,1fr))}
+/* Con 2 consolas, los 2 partidos en vivo son lo más grande de la pantalla */
+.kz[data-nc="2"] .bug{--pie:48px;--sc:132px;--cc:132px}
+.kz[data-nc="2"] .bug-n{font-size:78px}.kz[data-nc="2"] .bug-nom{font-size:clamp(26px,2.4vw,38px);padding:14px 14px 14px 18px}.kz[data-nc="2"] .bug-g{font-size:64px}.kz[data-nc="2"] .bug-vs{font-size:38px}.kz[data-nc="2"] .bug-pie{font-size:17px}
+.kz[data-nc="2"] .bugs{gap:18px}
+.kz-ko[data-nc="2"] .bug{--pie:44px;--sc:116px;--cc:116px}
+.kz-ko[data-nc="2"] .bug-n{font-size:64px}.kz-ko[data-nc="2"] .bug-nom{font-size:clamp(22px,1.9vw,30px);padding:10px 12px 10px 16px}.kz-ko[data-nc="2"] .bug-g{font-size:50px}.kz-ko[data-nc="2"] .bug-vs{font-size:32px}.kz-ko[data-nc="2"] .bug-pie{font-size:15px}
+.gmini.una{grid-template-columns:1fr}
+.kz .gmini.una .card.mini td,.kz .gmini.una .card.mini th{padding-top:9px;padding-bottom:9px}
+.kz .gmini.una .card.mini td{font-size:20px}
+html.ajustado .kz[data-nc="2"] .bug-nom{font-size:34px}
 .kz-ko .llave-esc{margin-top:28px}
 .podio{--sl:28px;display:grid;grid-template-columns:150px minmax(0,1fr) auto;background:var(--hielo);color:var(--tinta);border-radius:16px;overflow:hidden;margin-top:6px;box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
 .podio-copa{display:grid;place-items:center;padding-right:var(--sl);background:var(--azul);clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
@@ -485,13 +522,69 @@ body[data-vista=pantalla] .pie,body[data-vista=pantalla] .nav-adm,body[data-vist
 /* ===== Lógica del torneo (pura, sin DOM) ===== */
 const T = (() => {
   const LETRAS = "ABCDEFGH";
-  const KO_IDS = ["QF1", "QF2", "QF3", "QF4", "SF1", "SF2", "P3", "F"];
-  const KO_NOMBRE = { QF1: "Cuartos 1", QF2: "Cuartos 2", QF3: "Cuartos 3", QF4: "Cuartos 4", SF1: "Semifinal 1", SF2: "Semifinal 2", P3: "Tercer puesto", F: "Final" };
+
+  /* ---- Fase final: cada partido sale de otros (ganador w, perdedor p) o del sorteo/tabla (SEM) ---- */
+  const W = id => ({ w: id }), P = id => ({ p: id }), SEM = { s: 1 };
+  const KO = (id, fase, nombre, a, b, extra = {}) => ({ id, fase, nombre, a, b, ...extra });
+  const KO_COMPLETO = [
+    KO("QF1", "QF", "Cuartos 1", SEM, SEM, { t3: [0, 1], ph: ["1º mejor clasificado", "Rival por sorteo"] }),
+    KO("QF2", "QF", "Cuartos 2", SEM, SEM, { t3: [0, 2], ph: ["4º mejor clasificado", "Rival por sorteo"] }),
+    KO("QF3", "QF", "Cuartos 3", SEM, SEM, { t3: [0, 3], ph: ["2º mejor clasificado", "Rival por sorteo"] }),
+    KO("QF4", "QF", "Cuartos 4", SEM, SEM, { t3: [1, 1], ph: ["3º mejor clasificado", "Rival por sorteo"] }),
+    KO("SF1", "SF", "Semifinal 1", W("QF1"), W("QF2"), { t3: [2, 1] }),
+    KO("SF2", "SF", "Semifinal 2", W("QF3"), W("QF4"), { t3: [2, 2] }),
+    KO("P3", "P3", "Tercer puesto", P("SF1"), P("SF2"), { t3: [3, 1] }),
+    KO("F", "F", "Final", W("SF1"), W("SF2"), { sola: true, t3: [4, 1] }),
+  ];
+  const semis = (ph1, ph2) => [
+    KO("SF1", "SF", "Semifinal 1", SEM, SEM, { ph: ph1 }),
+    KO("SF2", "SF", "Semifinal 2", SEM, SEM, { ph: ph2 }),
+    KO("F", "F", "Final", W("SF1"), W("SF2")),
+    KO("P3", "P3", "Tercer puesto", P("SF1"), P("SF2")),
+  ];
+  const KO_LIGA = semis(["1º de la tabla", "4º de la tabla"], ["2º de la tabla", "3º de la tabla"]);
+  const KO_G8 = semis(["1º del grupo A", "2º del grupo B"], ["1º del grupo B", "2º del grupo A"]);
+  const KO_LIGA_FINAL = [
+    KO("F", "F", "Final", SEM, SEM, { ph: ["1º de la tabla", "2º de la tabla"] }),
+    KO("P3", "P3", "Tercer puesto", SEM, SEM, { ph: ["3º de la tabla", "4º de la tabla"] }),
+  ];
+  const KO_DOBLE = [
+    KO("W1", "W", "Partido 1", SEM, SEM, { etq: "llave de ganadores" }), KO("W2", "W", "Partido 2", SEM, SEM, { etq: "llave de ganadores" }),
+    KO("W3", "W", "Partido 3", SEM, SEM, { etq: "llave de ganadores" }), KO("W4", "W", "Partido 4", SEM, SEM, { etq: "llave de ganadores" }),
+    KO("W5", "W", "Partido 5", W("W1"), W("W2"), { etq: "llave de ganadores" }),
+    KO("W6", "W", "Partido 6", W("W3"), W("W4"), { etq: "llave de ganadores" }),
+    KO("L1", "L", "Partido 7", P("W1"), P("W2"), { etq: "llave de perdedores" }),
+    KO("L2", "L", "Partido 8", P("W3"), P("W4"), { etq: "llave de perdedores" }),
+    KO("L3", "L", "Partido 9", W("L1"), P("W6"), { etq: "llave de perdedores" }),
+    KO("L4", "L", "Partido 10", W("L2"), P("W5"), { etq: "llave de perdedores" }),
+    KO("W7", "W", "Partido 11", W("W5"), W("W6"), { etq: "final de ganadores" }),
+    KO("L5", "L", "Partido 12", W("L3"), W("L4"), { etq: "llave de perdedores" }),
+    KO("L6", "L", "Partido 13", W("L5"), P("W7"), { etq: "final de perdedores" }),
+    KO("F", "F", "Gran final", W("W7"), W("L6")),
+  ];
+
   const FORMATOS = {
-    16: { grupos: 4, segundos: 4, texto: "4 grupos de 4: pasan los 2 primeros de cada grupo a cuartos" },
-    20: { grupos: 5, segundos: 3, texto: "5 grupos de 4: pasan los 5 primeros y los 3 mejores segundos a cuartos" },
-    24: { grupos: 6, segundos: 2, texto: "6 grupos de 4: pasan los 6 primeros y los 2 mejores segundos a cuartos" },
+    16: { id: "16", nombre: "4 grupos y cuartos de final", duos: [16], tipo: "grupos", grupos: 4, segundos: 4, ko: KO_COMPLETO, llave: "completa", minimo: 3, texto: "4 grupos de 4: pasan los 2 primeros de cada grupo a cuartos" },
+    20: { id: "20", nombre: "5 grupos y cuartos de final", duos: [20], tipo: "grupos", grupos: 5, segundos: 3, ko: KO_COMPLETO, llave: "completa", minimo: 3, texto: "5 grupos de 4: pasan los 5 primeros y los 3 mejores segundos a cuartos" },
+    24: { id: "24", nombre: "6 grupos y cuartos de final", duos: [24], tipo: "grupos", grupos: 6, segundos: 2, ko: KO_COMPLETO, llave: "completa", minimo: 3, texto: "6 grupos de 4: pasan los 6 primeros y los 2 mejores segundos a cuartos" },
+    liga: { id: "liga", nombre: "Todos contra todos y semifinales", duos: [6, 7, 8, 9], tipo: "liga", paso: 4, ko: KO_LIGA, llave: "corta", minimo: n => n - 1,
+      texto: n => `todos contra todos (${n - 1} partidos por dúo); los 4 primeros pasan a semifinales` },
+    ligafinal: { id: "ligafinal", nombre: "Todos contra todos y final directa", duos: [6, 7, 8, 9], tipo: "liga", paso: 4, ko: KO_LIGA_FINAL, llave: "final", minimo: n => n - 1,
+      texto: n => `todos contra todos (${n - 1} partidos por dúo); el 1º y el 2º juegan la final y el 3º y el 4º el tercer puesto` },
+    g8: { id: "g8", nombre: "2 grupos de 4 y semifinales cruzadas", duos: [8], tipo: "grupos", grupos: 2, segundos: 2, ko: KO_G8, llave: "corta", minimo: 3, texto: "2 grupos de 4: pasan los 2 primeros de cada grupo a semifinales cruzadas" },
+    doble: { id: "doble", nombre: "Eliminación doble", duos: [8], tipo: "doble", grupos: 0, ko: KO_DOBLE, llave: "doble", minimo: 2, tercero: "L6", texto: "eliminación doble: un dúo sale cuando pierde por segunda vez" },
   };
+  const ORDEN = ["liga", "ligafinal", "g8", "doble", "16", "20", "24"];
+
+  /* Formato de un torneo: el que eligió el organizador o, en los torneos viejos, el que toca por la cantidad de dúos */
+  function formato(cfg) {
+    const n = cfg && Array.isArray(cfg.equipos) ? cfg.equipos.length : 0;
+    const f = FORMATOS[(cfg && cfg.formato) || String(n)];
+    return f && f.duos.includes(n) ? f : null;
+  }
+  function opciones(n) { return ORDEN.map(k => FORMATOS[k]).filter(f => f.duos.includes(n)); }
+  function textoFormato(f, n) { return typeof f.texto === "function" ? f.texto(n) : f.texto; }
+  function minimoPartidos(f, n) { return typeof f.minimo === "function" ? f.minimo(n) : f.minimo; }
 
   function barajar(arr, rnd = Math.random) {
     const a = arr.slice();
@@ -499,27 +592,41 @@ const T = (() => {
     return a;
   }
 
-  function sortearGrupos(ids, rnd) {
-    const f = FORMATOS[ids.length];
-    if (!f) return null;
+  /* Devuelve { grupos, sorteo }: grupos de 4, una tabla general o, en eliminación doble, el orden de la llave */
+  function sortear(ids, f, rnd) {
+    if (!f || !f.duos.includes(ids.length)) return null;
     const b = barajar(ids, rnd);
-    return Array.from({ length: f.grupos }, (_, g) => ({ id: LETRAS[g], equipos: b.slice(g * 4, g * 4 + 4) }));
+    if (f.tipo === "doble") return { grupos: [], sorteo: b };
+    if (f.tipo === "liga") return { grupos: [{ id: "L", equipos: b }], sorteo: null };
+    return { grupos: Array.from({ length: f.grupos }, (_, g) => ({ id: LETRAS[g], equipos: b.slice(g * 4, g * 4 + 4) })), sorteo: null };
   }
 
-  /* Partidos de grupo: J1 1-2,3-4 · J2 1-3,2-4 · J3 1-4,2-3 */
-  function partidosGrupo(grupos) {
-    const pares = [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]];
-    const out = [];
-    pares.forEach((jor, j) => grupos.forEach(g => jor.forEach(([a, b], k) => {
-      out.push({ id: `G${g.id}${j + 1}${k + 1}`, fase: "G", grupo: g.id, jornada: j + 1, l: g.equipos[a], v: g.equipos[b] });
-    })));
+  /* Rondas de todos contra todos. En grupos de 4: J1 1-2,3-4 · J2 1-3,2-4 · J3 1-4,2-3; en otros tamaños, método del círculo */
+  function rondasDe(eq) {
+    if (eq.length === 4) return [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]].map(j => j.map(([a, b]) => [eq[a], eq[b]]));
+    const a = eq.slice(); if (a.length % 2) a.push(null);
+    const n = a.length, rs = [];
+    for (let r = 0; r < n - 1; r++) {
+      const par = [];
+      for (let i = 0; i < n / 2; i++) { const x = a[i], y = a[n - 1 - i]; if (x && y) par.push(r % 2 ? [y, x] : [x, y]); }
+      rs.push(par);
+      a.splice(1, 0, a.pop());
+    }
+    return rs;
+  }
+  function partidosGrupo(grupos, liga) {
+    const rg = grupos.map(g => ({ g, rs: rondasDe(g.equipos) }));
+    const nr = Math.max(0, ...rg.map(x => x.rs.length)), out = [];
+    for (let j = 0; j < nr; j++) for (const { g, rs } of rg) (rs[j] || []).forEach(([l, v], k) => {
+      out.push({ id: `G${g.id}${j + 1}${k + 1}`, fase: "G", grupo: g.id, jornada: j + 1, l, v, etq: liga ? `Fecha ${j + 1}` : `Grupo ${g.id}, fecha ${j + 1}` });
+    });
     return out; // ordenados por jornada, luego grupo
   }
 
   /* Asigna partidos a turnos y consolas: nadie juega 2 veces en un turno, y se evita jugar turnos seguidos */
   function calendario(cfg) {
-    const nc = cfg.consolas || 3;
-    const cola = partidosGrupo(cfg.grupos);
+    const f = formato(cfg), nc = cfg.consolas || 3;
+    const cola = partidosGrupo(cfg.grupos || [], f.tipo === "liga");
     const turnos = [];
     let previo = new Set();
     while (cola.length) {
@@ -537,12 +644,25 @@ const T = (() => {
     const partidos = [];
     turnos.forEach((ms, t) => ms.forEach((m, c) => partidos.push({ ...m, turno: t, consola: c + 1 })));
     const G = turnos.length;
-    const ko = [
-      ["QF1", 0, 1], ["QF2", 0, 2], ["QF3", 0, 3], ["QF4", 1, 1],
-      ["SF1", 2, 1], ["SF2", 2, 2], ["P3", 3, 1], ["F", 4, 1],
-    ];
-    ko.forEach(([id, dt, c]) => partidos.push({ id, fase: id.replace(/\d/, ""), turno: G + dt, consola: c }));
-    return { partidos, turnosGrupo: G, totalTurnos: G + 5 };
+    /* Fase final: cada partido va en el primer turno libre después de los que le dan sus rivales */
+    const ocupa = {}, turnoDe = {};
+    for (const k of f.ko) {
+      const dep = [k.a, k.b].map(s => s.w || s.p).filter(Boolean);
+      let t = dep.length ? Math.max(...dep.map(x => turnoDe[x])) + 1 : 0, c;
+      if (nc === 3 && k.t3) { [t, c] = k.t3; }
+      else { while ((ocupa[t] || 0) >= nc || (k.sola && ocupa[t])) t++; c = (ocupa[t] || 0) + 1; }
+      ocupa[t] = k.sola ? nc : c; turnoDe[k.id] = t;
+      partidos.push({ id: k.id, fase: k.fase, nombre: k.nombre, etq: k.etq, dep, turno: G + t, consola: c });
+    }
+    return { partidos, turnosGrupo: G, totalTurnos: Math.max(...partidos.map(m => m.turno)) + 1 };
+  }
+
+  /* Cuánto durarían un formato, una cantidad de dúos y unas consolas (para mostrarlo antes de publicar) */
+  function estimar(f, n, consolas, minTurno = 15) {
+    const ids = Array.from({ length: n }, (_, i) => "e" + (i + 1));
+    const s = sortear(ids, f, () => 0.5);
+    const cal = calendario({ formato: f.id, equipos: ids.map(id => ({ id })), grupos: s.grupos, sorteo: s.sorteo, consolas });
+    return { partidos: cal.partidos.length, turnos: cal.totalTurnos, minutos: cal.totalTurnos * minTurno };
   }
 
   function final(r) { return r && r.estado === "final" && Number.isFinite(r.gl) && Number.isFinite(r.gv); }
@@ -585,10 +705,12 @@ const T = (() => {
     return (b.pts - a.pts) || ((b.gf - b.gc) - (a.gf - a.gc)) || (b.gf - a.gf) || (a.ta - b.ta) || (a.grupo < b.grupo ? -1 : 1);
   }
 
-  /* Clasificados ordenados del 1 al 8 */
+  /* Clasificados: semillas ordenadas, mejores segundos y tablas de cada grupo */
   function clasificados(cfg, cal, res) {
-    const f = FORMATOS[cfg.equipos.length];
+    const f = formato(cfg);
+    if (f.tipo === "doble") return { semillas: (cfg.sorteo || []).map(id => ({ id })), segundos: [], tablas: [] };
     const tablas = cfg.grupos.map(g => ({ g: g.id, filas: tablaGrupo(g, cal.partidos, res) }));
+    if (f.tipo === "liga") return { semillas: tablas[0].filas.slice(0, f.paso).map((x, i) => ({ ...x, grupo: "L", pos: i + 1 })), segundos: [], tablas };
     const primeros = tablas.map(t => ({ ...t.filas[0], grupo: t.g, pos: 1 })).sort(compararCruzado);
     const segundos = tablas.map(t => ({ ...t.filas[1], grupo: t.g, pos: 2 })).sort(compararCruzado);
     return { semillas: primeros.concat(segundos.slice(0, f.segundos)), segundos, tablas };
@@ -623,25 +745,38 @@ const T = (() => {
     return r.pen === "l" ? m.l : r.pen === "v" ? m.v : null;
   }
 
+  /* Primeros cruces de la fase final: { idPartido: [dúo local, dúo visitante] } */
+  function primerosCruces(f, cfg, info) {
+    const s = info.semillas.map(x => x.id);
+    if (f.id === "liga") return { SF1: [s[0], s[3]], SF2: [s[1], s[2]] };
+    if (f.id === "ligafinal") return { F: [s[0], s[1]], P3: [s[2], s[3]] };
+    if (f.id === "g8") { const [A, B] = info.tablas.map(t => t.filas.map(x => x.id)); return { SF1: [A[0], B[1]], SF2: [B[0], A[1]] }; }
+    if (f.tipo === "doble") return { W1: [s[0], s[1]], W2: [s[2], s[3]], W3: [s[4], s[5]], W4: [s[6], s[7]] };
+    const c = cruces(info.semillas);
+    return Object.fromEntries(["QF1", "QF2", "QF3", "QF4"].map(k => [k, [c[k][0].id, c[k][1].id]]));
+  }
+
   /* Resuelve rivales de toda la fase final */
   function resolver(cfg, cal, res) {
+    const f = formato(cfg);
     const ps = cal.partidos.map(m => ({ ...m }));
     const por = Object.fromEntries(ps.map(m => [m.id, m]));
+    const nombre = Object.fromEntries(f.ko.map(k => [k.id, k.nombre]));
+    const texto = (s, ph) => s.w ? "Ganador " + nombre[s.w] : s.p ? "Perdedor " + nombre[s.p] : ph;
+    for (const k of f.ko) { por[k.id].ph = [texto(k.a, k.ph?.[0]), texto(k.b, k.ph?.[1])]; por[k.id].l = null; por[k.id].v = null; }
     let info = null;
-    const desc = { QF1: ["1º mejor clasificado", "Rival por sorteo"], QF2: ["4º mejor clasificado", "Rival por sorteo"], QF3: ["2º mejor clasificado", "Rival por sorteo"], QF4: ["3º mejor clasificado", "Rival por sorteo"], SF1: ["Ganador Cuartos 1", "Ganador Cuartos 2"], SF2: ["Ganador Cuartos 3", "Ganador Cuartos 4"], P3: ["Perdedor Semifinal 1", "Perdedor Semifinal 2"], F: ["Ganador Semifinal 1", "Ganador Semifinal 2"] };
-    for (const id of KO_IDS) { por[id].ph = desc[id]; por[id].l = null; por[id].v = null; }
     if (gruposTerminados(cal, res)) {
       info = clasificados(cfg, cal, res);
-      const c = cruces(info.semillas);
-      for (const k of ["QF1", "QF2", "QF3", "QF4"]) { por[k].l = c[k][0].id; por[k].v = c[k][1].id; }
+      const c = primerosCruces(f, cfg, info);
+      for (const k in c) { por[k].l = c[k][0]; por[k].v = c[k][1]; }
     }
     const win = id => ganadorKO(por[id], res[id]);
     const lose = id => { const w = win(id); return w ? (w === por[id].l ? por[id].v : por[id].l) : null; };
-    por.SF1.l = win("QF1"); por.SF1.v = win("QF2");
-    por.SF2.l = win("QF3"); por.SF2.v = win("QF4");
-    por.F.l = win("SF1"); por.F.v = win("SF2");
-    por.P3.l = lose("SF1"); por.P3.v = lose("SF2");
-    return { partidos: ps, por, info, campeon: win("F"), subcampeon: lose("F"), tercero: win("P3") };
+    for (const k of f.ko) for (const [lado, s] of [["l", k.a], ["v", k.b]]) {
+      if (s.w) por[k.id][lado] = win(s.w); else if (s.p) por[k.id][lado] = lose(s.p);
+    }
+    const tercero = por.P3 ? win("P3") : f.tercero ? lose(f.tercero) : null;
+    return { partidos: ps, por, info, formato: f, campeon: win("F"), subcampeon: lose("F"), tercero };
   }
 
   function horaTurno(cfg, t, atraso = 0) {
@@ -653,8 +788,6 @@ const T = (() => {
   }
 
   /* ---- Cambios del organizador: dos partidos intercambian turno y consola ---- */
-  const ANTES = { SF1: ["QF1", "QF2"], SF2: ["QF3", "QF4"], P3: ["SF1", "SF2"], F: ["SF1", "SF2"] };
-
   /* Aplica en orden la lista de cambios [{a, b}]. Cada partido guarda dónde iba al principio (t0, c0). */
   function aplicarCambios(cal, lista) {
     const validos = Array.isArray(lista) ? lista.filter(c => c && typeof c.a === "string" && typeof c.b === "string" && c.a !== c.b) : [];
@@ -691,16 +824,16 @@ const T = (() => {
       const choca = (t, x) => ps.some(m => m.turno === t && m.id !== x.id && de(m).some(e => e === x.l || e === x.v));
       if (choca(a.turno, b) || choca(b.turno, a)) continue;
       const turno = Object.fromEntries(ps.map(m => [m.id, m.turno]));
-      if (Object.entries(ANTES).some(([k, prev]) => turno[k] != null && prev.some(p => turno[p] >= turno[k]))) continue;
+      if (ps.some(m => m.dep && m.dep.some(p => turno[p] != null && turno[p] >= turno[m.id]))) continue;
       const seguidos = [...new Set([...de(a), ...de(b)])].filter(e => pegados(ps, e) > pegados(partidos, e));
       out.push({ id: b.id, seguidos });
     }
     return out;
   }
 
-  function nombreFase(m) { return m.fase === "G" ? `Grupo ${m.grupo}, fecha ${m.jornada}` : KO_NOMBRE[m.id]; }
+  function nombreFase(m) { return m.fase === "G" ? (m.etq || `Grupo ${m.grupo}, fecha ${m.jornada}`) : m.etq ? `${m.nombre}, ${m.etq}` : m.nombre; }
 
-  return { FORMATOS, KO_IDS, KO_NOMBRE, sortearGrupos, calendario, aplicarCambios, opcionesCambio, tablaGrupo, clasificados, cruces, resolver, ganadorKO, final, gruposTerminados, horaTurno, nombreFase };
+  return { FORMATOS, formato, opciones, textoFormato, minimoPartidos, estimar, sortear, calendario, aplicarCambios, opcionesCambio, tablaGrupo, clasificados, cruces, resolver, ganadorKO, final, gruposTerminados, horaTurno, nombreFase };
 })();
 
 
@@ -796,13 +929,18 @@ function derivar() {
   for (const m of r.partidos) if (m.t0 != null) lugar[m.t0 + "-" + m.c0] = m.id;
   const enLugarDe = id => { const m = r.por[id], o = m && m.t0 != null ? lugar[m.turno + "-" + m.consola] : null; return o && o !== id ? r.por[o] : null; };
   const nuevaHora = m => m.t0 != null && m.t0 !== m.turno && !S.res[m.id];
-  return { cal, r, eq, actual, enLugarDe, nuevaHora, hora: t => T.horaTurno(cfg, t, S.ctrl.atraso || 0) };
+  return { cal, r, eq, actual, enLugarDe, nuevaHora, f: r.formato, hora: t => T.horaTurno(cfg, t, S.ctrl.atraso || 0) };
 }
+const consolasLista = () => Array.from({ length: S.cfg?.consolas || 3 }, (_, i) => i + 1);
+const enMayus = t => t.charAt(0).toUpperCase() + t.slice(1);
+const nombreGrupo = g => T.formato(S.cfg)?.tipo === "liga" ? "Tabla general" : `Grupo ${g.id}`;
+const posTexto = (f, g, pos) => f.tipo === "liga" ? `${pos}º en la tabla` : `${pos}º del grupo ${g.id}`;
 function faseTexto(d) {
   if (!d) return "Sin torneo";
   if (d.r.campeon) return "Torneo terminado";
   const m = d.r.partidos.find(x => x.turno === d.actual);
-  return m.fase === "G" ? "Fase de grupos" : { QF: "Cuartos de final", SF: "Semifinales", P3: "Tercer puesto", F: "Gran final" }[m.fase];
+  return m.fase === "G" ? (d.f.tipo === "liga" ? "Todos contra todos" : "Fase de grupos")
+    : { QF: "Cuartos de final", SF: "Semifinales", P3: "Tercer puesto", F: "Gran final", W: "Llave de ganadores", L: "Llave de perdedores" }[m.fase];
 }
 const nom = (d, id, ph) => id ? esc(d.eq[id]?.nombre || "?") : `<span class="ph">${esc(ph || "Por definir")}</span>`;
 const hhmm = t => new Date(t).toLocaleTimeString("es-VE", { hour: "numeric", minute: "2-digit" });
@@ -822,21 +960,25 @@ function filaPartido(m, d, marcar) {
 }
 function tabla(d, g, mini) {
   const filas = T.tablaGrupo(g, d.cal.partidos, S.res);
-  const f = T.FORMATOS[S.cfg.equipos.length];
-  const listos = !!d.r.info, pasan = listos ? new Set(d.r.info.semillas.map(s => s.id)) : null;
-  const clase = (x, i) => listos ? (pasan.has(x.id) ? "q" : "") : (i === 0 || (i === 1 && f.segundos === f.grupos)) ? "q" : i === 1 ? "q2" : "";
-  const head = mini ? `<tr><th>#</th><th class="n">Grupo ${esc(g.id)}</th><th>PJ</th><th>DG</th><th>Pts</th></tr>`
+  const f = d.f, listos = !!d.r.info;
+  const clase = (x, i) => {
+    if (listos) { const k = d.r.info.semillas.findIndex(s => s.id === x.id); return k < 0 ? "" : f.id === "ligafinal" && k >= 2 ? "q2" : "q"; }
+    if (f.tipo === "liga") return f.id === "ligafinal" ? (i < 2 ? "q" : i < 4 ? "q2" : "") : i < f.paso ? "q" : "";
+    return (i === 0 || (i === 1 && f.segundos === f.grupos)) ? "q" : i === 1 ? "q2" : "";
+  };
+  const head = mini ? `<tr><th>#</th><th class="n">${esc(nombreGrupo(g))}</th><th>PJ</th><th>DG</th><th>Pts</th></tr>`
     : `<tr><th>#</th><th class="n">Dúo</th><th>PJ</th><th class="opc">G</th><th class="opc">E</th><th class="opc">P</th><th>GF</th><th class="opc">GC</th><th>DG</th><th title="Tarjetas amarillas">TA</th><th>Pts</th></tr>`;
   const body = filas.map((x, i) => {
     const dg = x.gf - x.gc, dgs = dg > 0 ? "+" + dg : dg;
     return mini ? `<tr class="${clase(x, i)}"><td>${i + 1}</td><td class="n">${esc(d.eq[x.id].nombre)}</td><td>${x.pj}</td><td>${dgs}</td><td class="p">${x.pts}</td></tr>`
       : `<tr class="${clase(x, i)}"><td>${i + 1}</td><td class="n">${esc(d.eq[x.id].nombre)}</td><td>${x.pj}</td><td class="opc">${x.g}</td><td class="opc">${x.e}</td><td class="opc">${x.p}</td><td>${x.gf}</td><td class="opc">${x.gc}</td><td>${dgs}</td><td>${x.ta}</td><td class="p">${x.pts}</td></tr>`;
   }).join("");
-  return `<div class="card${mini ? " mini" : ""}">${mini ? "" : `<h3>Grupo ${esc(g.id)}</h3>`}<div class="scroll"><table>${head}${body}</table></div></div>`;
+  return `<div class="card${mini ? " mini" : ""}">${mini ? "" : `<h3>${esc(nombreGrupo(g))}</h3>`}<div class="scroll"><table>${head}${body}</table></div></div>`;
 }
 function leyenda() {
-  const f = T.FORMATOS[S.cfg.equipos.length];
-  return `<div class="leyenda"><span><i style="background:var(--ok)"></i>Pasa a cuartos</span>${f.segundos < f.grupos ? `<span><i class="q2" style="background:var(--acc)"></i>Pelea por ser de los ${f.segundos} mejores segundos</span>` : ""}</div>`;
+  const f = T.formato(S.cfg);
+  if (f.id === "ligafinal") return `<div class="leyenda"><span><i style="background:var(--ok)"></i>Juega la final</span><span><i class="q2" style="background:var(--acc)"></i>Juega por el tercer puesto</span></div>`;
+  return `<div class="leyenda"><span><i style="background:var(--ok)"></i>Pasa a ${f.llave === "completa" ? "cuartos" : "semifinales"}</span>${f.tipo === "grupos" && f.segundos < f.grupos ? `<span><i class="q2" style="background:var(--acc)"></i>Pelea por ser de los ${f.segundos} mejores segundos</span>` : ""}</div>`;
 }
 
 /* ---------- Llave (bracket) ---------- */
@@ -844,13 +986,37 @@ function caja(d, id) {
   const m = d.r.por[id], r = S.res[id], fin = T.final(r), w = T.ganadorKO(m, r), vivo = r && r.estado === "jugando";
   const est = fin ? "Terminado" : vivo ? '<span class="vivo">En vivo</span>' : `${esc(d.hora(m.turno))}, C${m.consola}`;
   const row = (t, ph, g, a) => `<div class="kr${w && w === t ? " win" : ""}${w && t && w !== t ? " out" : ""}"><span class="kn">${nom(d, t, ph)}${fin || vivo ? tarj(num(a)) : ""}</span><b${vivo ? ' class="envivo"' : ""}>${fin ? g + (r.gl === r.gv && w === t ? '<small> pen.</small>' : "") : vivo ? num(g) : ""}</b></div>`;
-  return `<div class="ko${id === "F" ? " final" : ""}"><div class="kh"><span>${esc(T.KO_NOMBRE[id])}</span><span>${est}</span></div>${row(m.l, m.ph[0], r?.gl, r?.al)}${row(m.v, m.ph[1], r?.gv, r?.av)}</div>`;
+  return `<div class="ko${id === "F" ? " final" : ""}"><div class="kh"><span>${esc(m.nombre)}</span><span>${est}</span></div>${row(m.l, m.ph[0], r?.gl, r?.al)}${row(m.v, m.ph[1], r?.gv, r?.av)}</div>`;
 }
 const COPA = `<svg class="copa" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v12a14 14 0 0 1-28 0z" fill="#f5b800"/><path d="M18 12H9a9 9 0 0 0 11 13M46 12h9a9 9 0 0 1-11 13" fill="none" stroke="#f5b800" stroke-width="4"/><path d="M28 33h8v9h-8z" fill="#d49b00"/><path d="M20 44h24v6H20zM16 50h32v6H16z" fill="#f5b800"/><path d="M24 11v9a8 8 0 0 0 5 7" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></svg>`;
+function llaveDoble(d, c, sinCampeon) {
+  const col = (tit, ids, extra = "") => `<div class="dbl-col${extra}"><h4>${tit}</h4><div class="dbl-cajas">${ids.map(k => caja(d, k)).join("")}</div></div>`;
+  const campeon = c && !sinCampeon ? `<div class="campeon">${COPA}<span class="lbl">Campeón</span><b>${nom(d, c)}</b></div>` : "";
+  return `<div class="llave-dbl">${campeon}
+    <h3 class="dbl-t">Llave de ganadores</h3>
+    <div class="dbl-fila">${col("Ronda 1", ["W1", "W2", "W3", "W4"], " doble")}${col("Semifinales", ["W5", "W6"])}${col("Final de ganadores", ["W7"])}</div>
+    <h3 class="dbl-t">Llave de perdedores</h3>
+    <div class="dbl-fila">${col("Ronda 1", ["L1", "L2"])}${col("Ronda 2", ["L3", "L4"])}${col("Ronda 3", ["L5"])}${col("Final de perdedores", ["L6"])}${col("Gran final", ["F"])}</div></div>`;
+}
 function llave(d, sinCampeon) {
-  const c = d.r.campeon;
+  const c = d.r.campeon, tipo = d.f.llave;
   const top = c && sinCampeon ? `<div class="campeon"><span class="lbl">Final</span></div>`
     : c ? `<div class="campeon">${COPA}<span class="lbl">Campeón</span><b>${nom(d, c)}</b></div>` : `<div class="campeon off">${COPA}<span class="lbl">Final</span></div>`;
+  if (tipo === "doble") return llaveDoble(d, c, sinCampeon);
+  if (tipo === "final") return `<div class="llave-final">${top}${caja(d, "F")}<div class="lf-p3">${caja(d, "P3")}</div></div>`;
+  if (tipo === "corta") {
+    const espejo = `<div class="scroll llave-esc">
+      <div class="br c3">
+        <div class="rd"><div class="one L">${caja(d, "SF1")}</div></div>
+        <div class="rd ctr"><div class="ctop">${top}</div>${caja(d, "F")}<div class="cbot">${caja(d, "P3")}</div></div>
+        <div class="rd"><div class="one R">${caja(d, "SF2")}</div></div>
+      </div></div>`;
+    const rondas = `<div class="llave-mov">${c ? top : ""}
+      <section><h3>Semifinales</h3><div class="kos">${caja(d, "SF1")}${caja(d, "SF2")}</div></section>
+      <section><h3>Final</h3><div class="kos">${caja(d, "F")}</div></section>
+      <section><h3>Tercer puesto</h3><div class="kos">${caja(d, "P3")}</div></section></div>`;
+    return espejo + rondas;
+  }
   const espejo = `<div class="scroll llave-esc"><div class="brh"><span>Cuartos</span><span>Semifinal</span><span></span><span>Semifinal</span><span>Cuartos</span></div>
     <div class="br">
       <div class="rd"><div class="pair L">${caja(d, "QF1")}${caja(d, "QF2")}</div></div>
@@ -879,6 +1045,11 @@ const ICO = {
   pdf: svg('<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'),
 };
 const PUBLICAS = [["inicio", "Inicio", "inicio"], ["calendario", "Calendario", "calendario"], ["grupos", "Grupos", "grupos"], ["llave", "Llave", "llave"], ["mi-duo", "Mi dúo", "duo"]];
+/* Según el formato, "Grupos" pasa a llamarse "Tabla" o desaparece (eliminación doble no tiene tablas) */
+function publicas() {
+  const f = S.cfg && T.formato(S.cfg);
+  return PUBLICAS.filter(p => !(f && f.tipo === "doble" && p[0] === "grupos")).map(p => p[0] === "grupos" && f && f.tipo === "liga" ? ["grupos", "Tabla", "grupos"] : p);
+}
 
 /* ---------- Marcador tipo transmisión ---------- */
 function bug(d, m, c, extra = "") {
@@ -916,7 +1087,7 @@ function sugerencias(q) {
 }
 function tarjetaDuo(d, id) {
   const e = d.eq[id], g = S.cfg.grupos.find(x => x.equipos.includes(id));
-  const pos = T.tablaGrupo(g, d.cal.partidos, S.res).findIndex(x => x.id === id) + 1;
+  const pos = g ? T.tablaGrupo(g, d.cal.partidos, S.res).findIndex(x => x.id === id) + 1 : 0;
   const mios = d.r.partidos.filter(m => m.l === id || m.v === id).sort((a, b) => a.turno - b.turno);
   const prox = mios.find(m => !T.final(S.res[m.id]));
   const rival = m => m.l === id ? m.v : m.l;
@@ -926,24 +1097,29 @@ function tarjetaDuo(d, id) {
     ? `<div class="tuyo-prox"><span class="muted">${vivo ? "Jugando ahora" : "Próximo partido"}${d.nuevaHora(prox) ? ' <span class="nueva">Nueva hora</span>' : ""}</span><span class="cond">${vivo ? `${num(yo ? r.gl : r.gv)} – ${num(yo ? r.gv : r.gl)}` : esc(d.hora(prox.turno))}</span><span>Consola ${prox.consola}, contra <b>${nom(d, rival(prox), "Por definir")}</b></span></div>`
     : `<div class="tuyo-prox"><span class="cond" style="font-size:32px">${esc(estadoDuo(d, id))}</span><span class="muted">No tiene más partidos programados.</span></div>`;
   return `<div class="tuyo" id="tuyo"><div class="tuyo-h"><div><p class="tuyo-n">${esc(e.nombre)}</p><p class="tuyo-j">${esc([e.j1, e.j2].filter(Boolean).join(" y "))}</p></div><button class="btn chico" data-acc="otro-duo">Cambiar</button></div>
-    <div class="fila"><span class="pill">${pos}º del grupo ${esc(g.id)}</span><span class="pill">${esc(estadoDuo(d, id))}</span></div>
+    <div class="fila">${g ? `<span class="pill">${esc(posTexto(d.f, g, pos))}</span>` : ""}<span class="pill">${esc(estadoDuo(d, id))}</span></div>
     ${proxHtml}<a class="enlace" href="#mi-duo">Ver todos sus partidos</a></div>`;
 }
+function pasosFormato(f, n) {
+  const tabla = `Cada dúo juega contra todos los demás: ${n - 1} partidos. Ganar da 3 puntos y empatar da 1.`;
+  const juntos = "Se juegan a la vez, una en cada consola.";
+  if (f.id === "liga") return [["Todos contra todos", tabla], ["Semifinales", "Los 4 primeros de la tabla: el 1º contra el 4º y el 2º contra el 3º."], ["Final y tercer puesto", juntos]];
+  if (f.id === "ligafinal") return [["Todos contra todos", tabla], ["Final y tercer puesto", "El 1º y el 2º de la tabla juegan la final; el 3º y el 4º, el tercer puesto. " + juntos]];
+  if (f.id === "g8") return [["Fase de grupos", "2 grupos de 4 dúos. Cada dúo juega 3 partidos."], ["Semifinales cruzadas", "El 1º de cada grupo juega contra el 2º del otro grupo."], ["Final y tercer puesto", juntos]];
+  if (f.tipo === "doble") return [["Llave de ganadores", "Todos empiezan aquí. Quien gana sigue arriba; quien pierde baja a la llave de perdedores."], ["Llave de perdedores", "Aquí, el que pierde queda eliminado. Cada dúo juega al menos 2 partidos."], ["Gran final", "El mejor de cada llave juega por el campeonato. No hay revancha."]];
+  return [["Fase de grupos", `${enMayus(T.textoFormato(f, n))}. Cada dúo juega 3 partidos.`], ["Cuartos de final", "Se cruzan los 8 clasificados, sin repetir rivales del mismo grupo."], ["Semifinales", "Los 4 ganadores pelean por un lugar en la final."], ["Final y tercer puesto", "La final se juega sola, para que todos la vean."]];
+}
 function formatoHtml() {
-  const n = S.cfg?.equipos.length, f = n ? T.FORMATOS[n] : null;
-  const grupos = f ? `${f.texto.charAt(0).toUpperCase()}${f.texto.slice(1)}.` : "Grupos de 4 dúos; los mejores pasan a cuartos.";
+  const f = S.cfg && T.formato(S.cfg), n = S.cfg?.equipos.length;
+  const pasos = f ? pasosFormato(f, n) : [["Fase de grupos", "Grupos de 4 dúos; los mejores pasan a cuartos."], ["Fase final", "Eliminatoria hasta la final."]];
+  const desempate = f && f.tipo === "doble" ? "" : `<li><b>Desempate ${f && f.tipo === "liga" ? "en la tabla" : "en grupos"}:</b> puntos, diferencia de goles, goles a favor, resultado entre ellos y menos tarjetas amarillas.</li>`;
   return `<section class="sec" aria-labelledby="t-formato"><div class="sec-h"><h2 id="t-formato">Cómo funciona</h2></div>
-    <ol class="pasos">
-      <li><b>Fase de grupos</b><span>${esc(grupos)} Cada dúo juega 3 partidos.</span></li>
-      <li><b>Cuartos de final</b><span>Se cruzan los 8 clasificados, sin repetir rivales del mismo grupo.</span></li>
-      <li><b>Semifinales</b><span>Los 4 ganadores pelean por un lugar en la final.</span></li>
-      <li><b>Final y tercer puesto</b><span>La final se juega sola, para que todos la vean.</span></li>
-    </ol>
+    <ol class="pasos">${pasos.map(([t, x]) => `<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join("")}</ol>
     <ul class="reglas">
       <li><b>Partidos de dos tiempos de 4 minutos.</b> Cada turno dura ${S.cfg?.minTurno || 15} minutos con el cambio de jugadores.</li>
       <li><b>Empate en eliminatoria:</b> penales directo, sin tiempo extra.</li>
       <li><b>Si tu dúo no llega en 5 minutos,</b> el organizador puede jugar otro partido y pasar el tuyo a más tarde, o darlo perdido 3 a 0.</li>
-      <li><b>Desempate en grupos:</b> puntos, diferencia de goles, goles a favor, resultado entre ellos y menos tarjetas amarillas.</li>
+      ${desempate}
     </ul></section>`;
 }
 
@@ -959,18 +1135,18 @@ V.inicio = d => {
   const meta = `<div class="progreso"><span class="hero-turno">${d.r.campeon ? "Torneo terminado" : `Turno ${ahora + 1} de ${total}`}</span>
     <div class="barra-prog" role="progressbar" aria-label="Avance del torneo" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${hechos}"><i style="width:${Math.round(100 * hechos / total)}%"></i></div>
     <span class="muted">${d.r.campeon ? `Campeón: ${nom(d, d.r.campeon)}` : `Termina cerca de las ${esc(d.hora(total))}`}</span></div>`;
-  const top = `<div class="hero-top"><div>${titulo}<p class="hero-sub">FIFA 2 contra 2 en PS5, con ${n} dúos y tres consolas.</p></div><div class="hero-meta">${meta}</div></div>`;
+  const top = `<div class="hero-top"><div>${titulo}<p class="hero-sub">FIFA 2 contra 2 en PS5, con ${n} dúos y ${consolasLista().length === 2 ? "dos" : "tres"} consolas.</p></div><div class="hero-meta">${meta}</div></div>`;
   let derecha;
   if (ahora == null) derecha = `<div class="campeon" style="padding:28px 0">${COPA}<span class="lbl">Campeón</span><b>${nom(d, d.r.campeon)}</b></div>`;
   else {
-    const vivos = [1, 2, 3].map(c => ps.find(m => m.turno === ahora && m.consola === c));
+    const vivos = consolasLista().map(c => ps.find(m => m.turno === ahora && m.consola === c));
     derecha = `<div class="sec-h"><h2>En juego ahora</h2><span class="hh">${esc(d.hora(ahora))}</span></div><div class="bugs">${vivos.map((m, i) => bug(d, m, i + 1, "mini")).join("")}</div>`;
   }
   const sig = ahora != null ? ps.filter(m => m.turno === ahora + 1) : [];
   const sigHtml = sig.length ? `<div class="hc-sig"><div class="sec-h"><h2>Siguiente turno</h2><span class="hh">${esc(d.hora(ahora + 1))}</span></div><div class="pts">${sig.map(m => filaPartido(m, d)).join("")}</div><a class="enlace" href="#calendario">Ver el calendario completo</a></div>` : "";
   const hero = `<section class="hero" aria-label="Resumen del torneo">${top}<div class="hero-cuerpo"><div class="hc-busca">${buscador(d)}</div><div class="hc-vivo">${derecha}</div>${sigHtml}</div></section>`;
   const resto = !d.r.info
-    ? `<section class="sec"><div class="sec-h"><h2>Tablas</h2><a class="enlace" href="#grupos">Ver tablas completas</a></div><div class="gmini">${S.cfg.grupos.map(g => tabla(d, g, true)).join("")}</div>${leyenda()}</section>`
+    ? `<section class="sec"><div class="sec-h"><h2>${d.f.tipo === "liga" ? "Tabla" : "Tablas"}</h2><a class="enlace" href="#grupos">Ver ${d.f.tipo === "liga" ? "la tabla completa" : "tablas completas"}</a></div><div class="gmini">${S.cfg.grupos.map(g => tabla(d, g, true)).join("")}</div>${leyenda()}</section>`
     : `<section class="sec"><div class="sec-h"><h2>Fase final</h2><a class="enlace" href="#llave">Ver la llave</a></div>${llave(d)}</section>`;
   return hero + resto + formatoHtml();
 };
@@ -985,15 +1161,16 @@ V.pantalla = d => {
       <div class="podio-c"><p class="podio-l">Campeón</p><p class="podio-n">${nom(d, c)}</p></div>
       <dl class="podio-otros">${otro("Subcampeón", sub)}${otro("Tercer puesto", ter)}</dl></section>${llave(d, true)}</div>`;
   }
-  const vivos = [1, 2, 3].map(c => ps.find(m => m.turno === ahora && m.consola === c));
+  const nc = consolasLista().length, liga = d.f.tipo === "liga";
+  const vivos = consolasLista().map(c => ps.find(m => m.turno === ahora && m.consola === c));
   const cab = `<div class="sec-h"><h2>En juego ahora</h2><span class="hh">${esc(d.hora(ahora))}</span></div>`;
   if (!d.r.info) {
     const sig = ps.filter(m => m.turno === ahora + 1);
     const sigHtml = sig.length ? `<div class="sec-h" style="margin-top:26px"><h3>Siguiente turno</h3><span class="hh" style="font-size:20px">${esc(d.hora(ahora + 1))}</span></div><div class="pts">${sig.map(m => filaPartido(m, d)).join("")}</div>` : "";
-    return `<div class="kz"><section>${cab}<div class="bugs">${vivos.map((m, i) => bug(d, m, i + 1)).join("")}</div>${sigHtml}</section>
-      <section><div class="sec-h"><h2>Tablas</h2></div><div class="gmini">${S.cfg.grupos.map(g => tabla(d, g, true)).join("")}</div>${leyenda()}</section></div>`;
+    return `<div class="kz" data-nc="${nc}"><section>${cab}<div class="bugs">${vivos.map((m, i) => bug(d, m, i + 1)).join("")}</div>${sigHtml}</section>
+      <section><div class="sec-h"><h2>${liga ? "Tabla" : "Tablas"}</h2></div><div class="gmini${S.cfg.grupos.length === 1 ? " una" : ""}">${S.cfg.grupos.map(g => tabla(d, g, true)).join("")}</div>${leyenda()}</section></div>`;
   }
-  return `<div class="kz-ko"><section>${cab}<div class="bugs">${vivos.map((m, i) => bug(d, m, i + 1, "mini")).join("")}</div></section>${llave(d)}</div>`;
+  return `<div class="kz-ko" data-nc="${nc}"><section>${cab}<div class="bugs" style="--nc:${nc}">${vivos.map((m, i) => bug(d, m, i + 1, nc > 2 ? "mini" : "")).join("")}</div></section>${llave(d)}</div>`;
 };
 V["mi-duo"] = d => {
   if (!d) return sinTorneo();
@@ -1001,7 +1178,7 @@ V["mi-duo"] = d => {
   const e = d.eq[S.miDuo];
   if (!e) return `<h2>Mi dúo</h2><p class="sub">Busca tu dúo para ver contra quién, a qué hora y en qué consola juegas.</p><div style="max-width:620px">${buscador(d)}</div>`;
   const g = S.cfg.grupos.find(x => x.equipos.includes(e.id));
-  const pos = T.tablaGrupo(g, d.cal.partidos, S.res).findIndex(x => x.id === e.id) + 1;
+  const pos = g ? T.tablaGrupo(g, d.cal.partidos, S.res).findIndex(x => x.id === e.id) + 1 : 0;
   const mios = d.r.partidos.filter(m => m.l === e.id || m.v === e.id).sort((a, b) => a.turno - b.turno);
   const prox = mios.find(m => !T.final(S.res[m.id]));
   const est = estadoDuo(d, e.id);
@@ -1010,48 +1187,51 @@ V["mi-duo"] = d => {
       <span class="cond">${esc(d.hora(prox.turno))}, consola ${prox.consola}</span><span style="font-size:20px">contra <b>${nom(d, rival(prox))}</b></span></div>`
     : `<div class="prox"><span class="cond">${esc(est)}</span><span class="muted">No tiene más partidos programados.</span></div>`;
   return `<div class="dos"><div class="duo">${sel}<h2 style="margin-top:14px">${esc(e.nombre)}</h2><p class="sub" style="margin:0">${esc([e.j1, e.j2].filter(Boolean).join(" y "))}</p>
-      <div class="fila" style="margin:10px 0 16px"><span class="pill">${pos}º del grupo ${esc(g.id)}</span><span class="pill" style="background:var(--soft);color:var(--ink)">${esc(est)}</span></div>
+      <div class="fila" style="margin:10px 0 16px">${g ? `<span class="pill">${esc(posTexto(d.f, g, pos))}</span>` : ""}<span class="pill" style="background:var(--soft);color:var(--ink)">${esc(est)}</span></div>
       ${proxHtml}<h3 style="margin:22px 0 10px">Todos sus partidos</h3><div class="pts">${mios.map(m => `<div><div class="muted" style="font-size:14px;margin:4px 0">${esc(d.hora(m.turno))}</div>${filaPartido(m, d, e.id)}</div>`).join("")}</div>
       <p><button class="btn" data-acc="pdf-mio">${ICO.pdf}Compartir su horario en PDF</button></p></div>
-    <div>${tabla(d, g)}</div></div>`;
+    <div>${g ? tabla(d, g) : ""}</div></div>`;
 };
 function estadoDuo(d, id) {
   if (d.r.campeon === id) return "Campeón";
   if (d.r.subcampeon === id) return "Subcampeón";
   if (d.r.tercero === id) return "Tercer lugar";
-  if (!d.r.info) return "Jugando la fase de grupos";
-  if (!d.r.info.semillas.some(s => s.id === id)) return "Eliminado en grupos";
-  for (const k of ["F", "P3", "SF1", "SF2", "QF1", "QF2", "QF3", "QF4"]) {
+  const liga = d.f.tipo === "liga";
+  if (!d.r.info) return liga ? "Jugando todos contra todos" : "Jugando la fase de grupos";
+  if (!d.r.info.semillas.some(s => s.id === id)) return liga ? "Terminó fuera de los 4 primeros" : "Eliminado en grupos";
+  for (const k of d.f.ko.map(x => x.id).reverse()) {
     const m = d.r.por[k]; if (m.l !== id && m.v !== id) continue;
     const w = T.ganadorKO(m, S.res[k]);
-    if (!w) return { F: "En la final", P3: "Juega por el tercer puesto", SF1: "En semifinales", SF2: "En semifinales" }[k] || "En cuartos de final";
-    if (w !== id && k.startsWith("QF")) return "Eliminado en cuartos";
+    if (!w) return { F: d.f.tipo === "doble" ? "En la gran final" : "En la final", P3: "Juega por el tercer puesto", SF: "En semifinales", QF: "En cuartos de final", W: "En la llave de ganadores", L: "En la llave de perdedores" }[m.fase];
+    if (w !== id && m.fase === "QF") return "Eliminado en cuartos";
+    if (w !== id && m.fase === "L") return "Eliminado";
   }
-  return "Clasificado a la fase final";
+  return d.f.tipo === "doble" ? "Sigue en el torneo" : "Clasificado a la fase final";
 }
 V.calendario = d => {
   if (!d) return sinTorneo();
   const turnos = [...new Set(d.r.partidos.map(m => m.turno))].sort((a, b) => a - b);
-  return `<h2>Calendario</h2><p class="sub">${esc(T.FORMATOS[S.cfg.equipos.length].texto)}. Cada turno dura ${S.cfg.minTurno} minutos.${S.ctrl.atraso ? ` Horas ajustadas por ${S.ctrl.atraso} min de atraso.` : ""}</p>
+  return `<h2>Calendario</h2><p class="sub">${esc(enMayus(T.textoFormato(d.f, S.cfg.equipos.length)))}. Cada turno dura ${S.cfg.minTurno} minutos.${S.ctrl.atraso ? ` Horas ajustadas por ${S.ctrl.atraso} min de atraso.` : ""}</p>
     <div class="fila" style="margin-bottom:8px"><button class="btn" data-acc="pdf-todo">${ICO.pdf}Compartir calendario en PDF</button></div>
     ${turnos.map(t => `<div class="turno${t === d.actual ? " ahora" : ""}"><div class="hora">${esc(d.hora(t))}<small>Turno ${t + 1}${t === d.actual ? ", ahora" : ""}</small></div>
       <div class="pts">${d.r.partidos.filter(m => m.turno === t).map(m => filaPartido(m, d)).join("")}</div></div>`).join("")}`;
 };
 V.grupos = d => {
   if (!d) return sinTorneo();
-  const f = T.FORMATOS[S.cfg.equipos.length];
+  const f = d.f;
+  if (f.tipo === "doble") return `<h2>Llave</h2><p class="sub">En eliminación doble no hay tablas: todo se decide en la llave.</p><p><a class="btn pri" href="#llave">Ver la llave</a></p>`;
   let seg = "";
-  if (f.segundos < f.grupos) {
+  if (f.tipo === "grupos" && f.segundos < f.grupos) {
     const lista = S.cfg.grupos.map(g => ({ ...T.tablaGrupo(g, d.cal.partidos, S.res)[1], grupo: g.id }))
       .sort((a, b) => (b.pts - a.pts) || ((b.gf - b.gc) - (a.gf - a.gc)) || (b.gf - a.gf) || (a.grupo < b.grupo ? -1 : 1));
     seg = `<h3 style="margin:26px 0 6px">Tabla de segundos</h3><p class="sub" style="margin:0 0 10px">Pasan los ${f.segundos} mejores: puntos, diferencia de goles y goles a favor.</p>
       <div class="card scroll" style="max-width:640px"><table><tr><th>#</th><th class="n">Dúo</th><th class="n">Grupo</th><th>PJ</th><th>DG</th><th>GF</th><th>Pts</th></tr>
       ${lista.map((x, i) => `<tr class="${i < f.segundos ? "q2" : ""}${i === f.segundos - 1 ? " corte" : ""}"><td>${i + 1}</td><td class="n">${esc(d.eq[x.id].nombre)}</td><td class="n">${esc(x.grupo)}</td><td>${x.pj}</td><td>${x.gf - x.gc}</td><td>${x.gf}</td><td class="p">${x.pts}</td></tr>`).join("")}</table></div>`;
   }
-  return `<h2>Grupos</h2><p class="sub">Desempate: puntos, diferencia de goles, goles a favor y resultado entre ellos.</p>${leyenda()}
+  return `<h2>${f.tipo === "liga" ? "Tabla de posiciones" : "Grupos"}</h2><p class="sub">Desempate: puntos, diferencia de goles, goles a favor y resultado entre ellos.</p>${leyenda()}
     <div class="gfull">${S.cfg.grupos.map(g => tabla(d, g)).join("")}</div>${seg}`;
 };
-V.llave = d => d ? `<h2>Fase final</h2><p class="sub">Empate = penales directo. Los cruces se arman solos al terminar la fase de grupos.</p>${llave(d)}` : sinTorneo();
+V.llave = d => d ? `<h2>Fase final</h2><p class="sub">Empate = penales directo. ${d.f.tipo === "doble" ? "Quien pierde dos veces sale del torneo." : d.f.tipo === "liga" ? "Los cruces se arman solos al terminar todos los partidos." : "Los cruces se arman solos al terminar la fase de grupos."}</p>${llave(d)}` : sinTorneo();
 
 /* ---------- Editor de resultado (ayudantes y organizador) ---------- */
 function nuevoEdit(id) { const r = S.res[id]; return { id, gl: num(r?.gl), gv: num(r?.gv), al: num(r?.al), av: num(r?.av), pen: r?.pen || null }; }
@@ -1088,7 +1268,7 @@ V.ayudante = d => {
   if (!S.ayudante) return `<div class="card" style="max-width:480px;display:grid;gap:14px"><h2 style="margin:0">¿Cómo te llamas?</h2>
       <p style="margin:0">Quedará registrado en cada resultado que subas.</p>
       <label>Tu nombre<input id="f-ayudante" maxlength="30" autocomplete="name"${errAttr("nombre")}></label>${errHtml("nombre")}<button class="btn pri grande" data-acc="nombre-ayudante">Continuar</button></div>`;
-  const chips = [1, 2, 3].map(c => `<button class="chip" data-consola="${c}" aria-pressed="${S.consola === c}">Consola ${c}</button>`).join("");
+  const chips = consolasLista().map(c => `<button class="chip" data-consola="${c}" aria-pressed="${S.consola === c}">Consola ${c}</button>`).join("");
   const mias = d.r.partidos.filter(m => m.consola === S.consola).sort((a, b) => a.turno - b.turno);
   const sig = mias.find(m => !T.final(S.res[m.id]));
   const editMovido = S.edit && !S.edit.corr && !S.res[S.edit.id] && sig && S.edit.id !== sig.id;
@@ -1130,25 +1310,32 @@ V.registro = d => {
 V.organizar = d => {
   if (!S.esDueno) return soloDueno();
   if (S.cfg && !S.rehacer) return panelDueno(d);
-  if (!S.borrador) S.borrador = { nombre: S.cfg?.nombre || "Torneo", inicio: S.cfg?.inicio || "08:00", minTurno: S.cfg?.minTurno || 15, texto: S.cfg ? S.cfg.equipos.map(e => e.nombre + (e.j1 || e.j2 ? " - " + [e.j1, e.j2].filter(Boolean).join(" / ") : "")).join("\n") : "" };
+  if (!S.borrador) S.borrador = { nombre: S.cfg?.nombre || "Torneo", inicio: S.cfg?.inicio || "08:00", minTurno: S.cfg?.minTurno || 15, consolas: S.cfg?.consolas || 2, formato: "", texto: S.cfg ? S.cfg.equipos.map(e => e.nombre + (e.j1 || e.j2 ? " - " + [e.j1, e.j2].filter(Boolean).join(" / ") : "")).join("\n") : "" };
   const B = S.borrador;
   if (S.preview) {
-    return `<h2>Así quedaron los grupos</h2><p class="sub">${esc(T.FORMATOS[S.preview.equipos.length].texto)}. Si no te gusta, vuelve a sortear.</p>
-      <div class="grid g3">${S.preview.grupos.map(g => `<div class="card"><h3>Grupo ${g.id}</h3><ol style="margin:8px 0 0;padding-left:22px">${g.equipos.map(id => `<li>${esc(S.preview.equipos.find(e => e.id === id).nombre)}</li>`).join("")}</ol></div>`).join("")}</div>
-      <div class="fila" style="margin-top:18px"><button class="btn pri" data-acc="publicar">Publicar torneo</button><button class="btn" data-acc="sortear">Volver a sortear</button><button class="btn" data-acc="volver">Editar la lista</button></div>
+    const f = T.FORMATOS[S.preview.formato], n = S.preview.equipos.length, nm = id => esc(S.preview.equipos.find(e => e.id === id).nombre);
+    const lista = ids => `<ol style="margin:8px 0 0;padding-left:22px">${ids.map(id => `<li>${nm(id)}</li>`).join("")}</ol>`;
+    const cuerpo = f.tipo === "doble"
+      ? `<div class="grid g3">${[0, 1, 2, 3].map(i => `<div class="card"><h3>Ronda 1, partido ${i + 1}</h3><p style="margin:8px 0 0"><b>${nm(S.preview.sorteo[i * 2])}</b><br>contra<br><b>${nm(S.preview.sorteo[i * 2 + 1])}</b></p></div>`).join("")}</div>`
+      : `<div class="grid g3">${S.preview.grupos.map(g => `<div class="card"><h3>${f.tipo === "liga" ? "Los " + n + " dúos" : "Grupo " + g.id}</h3>${lista(g.equipos)}</div>`).join("")}</div>`;
+    return `<h2>${f.tipo === "doble" ? "Así quedó la llave" : f.tipo === "liga" ? "Así quedó la lista" : "Así quedaron los grupos"}</h2><p class="sub">${esc(enMayus(T.textoFormato(f, n)))}. ${f.tipo === "liga" ? "En este formato no hace falta sortear: todos juegan contra todos." : "Si no te gusta, vuelve a sortear."}</p>
+      ${cuerpo}
+      <div class="fila" style="margin-top:18px"><button class="btn pri" data-acc="publicar">Publicar torneo</button>${f.tipo === "liga" ? "" : '<button class="btn" data-acc="sortear">Volver a sortear</button>'}<button class="btn" data-acc="volver">Editar la lista</button></div>
       ${S.cfg ? `<p class="mal" style="margin-top:14px">Al publicar se reemplaza el torneo actual y sus resultados.</p>` : ""}`;
   }
-  return `<h2>${S.cfg ? "Crear el torneo de nuevo" : "Crear el torneo"}</h2><p class="sub">Escribe un dúo por línea: <b>Nombre del dúo - Jugador 1 / Jugador 2</b>. Tienen que ser 16, 20 o 24.</p>
+  return `<h2>${S.cfg ? "Crear el torneo de nuevo" : "Crear el torneo"}</h2><p class="sub">Escribe un dúo por línea: <b>Nombre del dúo - Jugador 1 / Jugador 2</b>. Pueden ser de 6 a 9 dúos, o 16, 20 o 24.</p>
     <div class="dos"><div class="grid"><label>Dúos inscritos<textarea id="f-texto" placeholder="Los Galácticos - Andrés / Sofía">${esc(B.texto)}</textarea></label>
       <div class="fila"><span id="conteo">${conteo()}</span></div>
+      <div id="formatos">${selectorFormato()}</div>
       <div class="fila"><button class="btn pri" data-acc="sortear">Sortear grupos</button>${S.cfg ? '<button class="btn" data-acc="cancelar">Cancelar</button>' : ""}</div></div>
     <div class="grid"><div class="form"><label>Nombre del torneo<input id="f-nombre" value="${esc(B.nombre)}" maxlength="40"></label>
       <label>Hora del primer partido<input id="f-inicio" type="time" value="${esc(B.inicio)}"></label>
-      <label>Minutos por turno<input id="f-min" type="number" min="10" max="30" value="${esc(B.minTurno)}"></label></div>
-      <div class="card"><b>Formatos</b><ul style="margin:8px 0 0;padding-left:20px">${Object.entries(T.FORMATOS).map(([n, f]) => `<li><b>${n} dúos:</b> ${esc(f.texto)}</li>`).join("")}</ul>
-        <p class="muted" style="font-size:14px">Un turno = 8 min de juego + elegir equipos y cambiar jugadores. Todos juegan al menos 3 partidos.</p></div>
+      <label>Minutos por turno<input id="f-min" type="number" min="10" max="30" value="${esc(B.minTurno)}"></label>
+      <fieldset class="consolas"><legend>Consolas</legend>${[2, 3].map(c => `<label class="fmt chica"><input type="radio" name="consolas" value="${c}"${+B.consolas === c ? " checked" : ""}><span><b>${c} consolas</b></span></label>`).join("")}</fieldset></div>
+      <div class="card"><b>Formatos</b><ul style="margin:8px 0 0;padding-left:20px"><li><b>6 a 9 dúos:</b> todos contra todos con semifinales o final directa; con 8 dúos también 2 grupos de 4 o eliminación doble.</li><li><b>16, 20 o 24 dúos:</b> grupos de 4 y cuartos de final.</li></ul>
+        <p class="muted" style="font-size:14px">Un turno = 8 min de juego + elegir equipos y cambiar jugadores. Al lado de cada formato verás cuánto dura con las consolas que elijas.</p></div>
       <div class="card"><b>¿Quieres probar primero?</b><p class="muted" style="margin:6px 0 10px;font-size:14px">Llena la lista con dúos de ejemplo.</p>
-        <div class="fila"><button class="btn" data-ej="16">16 de ejemplo</button><button class="btn" data-ej="20">20</button><button class="btn" data-ej="24">24</button></div></div></div></div>`;
+        <div class="fila">${[6, 7, 8, 9, 16, 20, 24].map(n => `<button class="btn" data-ej="${n}">${n} dúos</button>`).join("")}</div></div></div></div>`;
 };
 function parsear(texto) {
   return texto.split("\n").map(s => s.trim()).filter(Boolean).map((l, i) => {
@@ -1158,9 +1345,23 @@ function parsear(texto) {
   });
 }
 function conteo() {
-  const eqs = parsear(S.borrador?.texto || ""), n = eqs.length;
+  const eqs = parsear(S.borrador?.texto || ""), n = eqs.length, ops = T.opciones(n);
   if (n !== new Set(eqs.map(e => e.nombre.toLowerCase())).size) return `<span class="mal">${n} dúos: hay nombres repetidos</span>`;
-  return T.FORMATOS[n] ? `<span class="ok">${n} dúos. ${esc(T.FORMATOS[n].texto)}</span>` : `<span class="mal">${n} dúos: faltan o sobran (deben ser 16, 20 o 24)</span>`;
+  if (!ops.length) return `<span class="mal">${n} dúos: tienen que ser de 6 a 9, o 16, 20 o 24</span>`;
+  return `<span class="ok">${n} dúos. ${ops.length > 1 ? "Elige el formato aquí abajo." : esc(enMayus(T.textoFormato(ops[0], n))) + "."}</span>`;
+}
+const duracion = min => { const h = Math.floor(min / 60), m = min % 60; return h ? `${h} h${m ? " " + m + " min" : ""}` : `${m} min`; };
+/* Formatos posibles para la cantidad de dúos anotada, con cuánto duraría cada uno */
+function selectorFormato() {
+  const B = S.borrador, n = parsear(B?.texto || "").length, ops = T.opciones(n);
+  if (!ops.length) return "";
+  if (!ops.some(f => f.id === B.formato)) B.formato = ops[0].id;
+  const nc = +B.consolas === 3 ? 3 : 2, mt = Math.max(10, Math.min(30, parseInt(B.minTurno, 10) || 15));
+  return `<fieldset class="formatos"><legend>Formato del torneo</legend>${ops.map(f => {
+    const e = T.estimar(f, n, nc, mt), largo = e.minutos > 360;
+    return `<label class="fmt"><input type="radio" name="formato" value="${f.id}"${f.id === B.formato ? " checked" : ""}><span><b>${esc(f.nombre)}</b>
+      <small>${esc(enMayus(T.textoFormato(f, n)))}.</small><small class="${largo ? "mal" : "ok"}">Dura cerca de ${esc(duracion(e.minutos))}, ${e.partidos} partidos${largo ? ". Se pasa de 6 horas" : ""}.</small></span></label>`;
+  }).join("")}</fieldset>`;
 }
 /* Cambiar un partido: si un dúo llega tarde o no está, en esa consola se juega otro y el suyo pasa a la hora del elegido */
 function cardCambios(d) {
@@ -1206,7 +1407,7 @@ function elegirCambio(d, aId) {
 function panelDueno(d) {
   const at = S.ctrl.atraso || 0;
   const link = (t, h, desc) => `<div class="lnk"><div><b>${t}</b><div class="muted" style="font-size:14px">${desc}</div><code>${esc(URL_BASE + h)}</code></div><button class="btn chico" data-copiar="${esc(URL_BASE + h)}">Copiar</button></div>`;
-  return `<h2>Panel del organizador</h2><p class="sub">${esc(S.cfg.equipos.length)} dúos. ${esc(T.FORMATOS[S.cfg.equipos.length].texto)}. Termina cerca de las ${esc(d.hora(d.cal.totalTurnos))}</p>
+  return `<h2>Panel del organizador</h2><p class="sub">${esc(S.cfg.equipos.length)} dúos y ${consolasLista().length} consolas. ${esc(enMayus(T.textoFormato(d.f, S.cfg.equipos.length)))}. Termina cerca de las ${esc(d.hora(d.cal.totalTurnos))}</p>
     <div class="dos"><div class="grid">
       ${cardCambios(d)}
       <div class="card"><h3>Links</h3>
@@ -1387,17 +1588,19 @@ function celdaPdf(P, d, m, x, y, w) {
   const wvs = P.texto(x + 8, y + 26, "vs", { t: 7.5, c: PC.gris }) + 3;
   P.texto(x + 8 + wvs, y + 26, nombrePdf(d, m.v, ph[1]), { t: 9, b: !!m.v, c: m.v ? PC.tinta : PC.gris, max: max - wvs });
   if (marcador) for (const [k, yy] of [["gl", 14], ["gv", 26]]) P.texto(x + w - 8, y + yy, String(num(r[k])), { t: 10, b: true, al: "r", c: vivo ? PC.carmesi : PC.tinta });
-  const meta = (m.fase === "G" ? `Grupo ${m.grupo}, fecha ${m.jornada}` : T.KO_NOMBRE[m.id]) + (vivo ? ", en vivo" : fin ? (r.pen ? ", por penales" : "") : d.nuevaHora(m) ? ", nueva hora" : "");
+  const meta = T.nombreFase(m) + (vivo ? ", en vivo" : fin ? (r.pen ? ", por penales" : "") : d.nuevaHora(m) ? ", nueva hora" : "");
   P.texto(x + 8, y + 37, meta, { t: 7, c: vivo ? PC.carmesi : d.nuevaHora(m) ? PC.azul : PC.gris, max: w - 16 });
 }
 function reglasPdf(P, y) {
-  const f = T.FORMATOS[S.cfg.equipos.length];
+  const f = T.formato(S.cfg), n = S.cfg.equipos.length;
+  const despues = f.llave === "completa" ? "Después: cuartos, semifinales, tercer puesto y final." : f.id === "liga" ? "Después: semifinales, tercer puesto y final."
+    : f.id === "ligafinal" ? "Después: la final y el tercer puesto." : f.id === "g8" ? "Después: semifinales cruzadas, tercer puesto y final." : "Quien pierde dos veces sale; el mejor de cada llave juega la gran final.";
   const reglas = [
-    `${f.texto.charAt(0).toUpperCase()}${f.texto.slice(1)}. Después: cuartos, semifinales, tercer puesto y final.`,
+    `${enMayus(T.textoFormato(f, n))}. ${despues}`,
     `Partidos de dos tiempos de 4 minutos. Cada turno dura ${S.cfg.minTurno} minutos con el cambio de jugadores.`,
     "Empate en eliminatoria: penales directo, sin tiempo extra.",
     "Si tu dúo no llega en 5 minutos, el organizador puede jugar otro partido y pasar el tuyo a más tarde, o darlo perdido 3 a 0.",
-    "Desempate en grupos: puntos, diferencia de goles, goles a favor, resultado entre ellos y menos tarjetas amarillas.",
+    ...(f.tipo === "doble" ? [] : [`Desempate ${f.tipo === "liga" ? "en la tabla" : "en grupos"}: puntos, diferencia de goles, goles a favor, resultado entre ellos y menos tarjetas amarillas.`]),
   ];
   let alto = 34;
   for (const t of reglas) alto += Math.ceil(P.ancho(t, 9) / (P.W - 56 - 40)) * 13 + 4;
@@ -1413,14 +1616,16 @@ function pdfCalendario(d) {
   const P = nuevoPdf(`Calendario: ${S.cfg.nombre}`), n = S.cfg.equipos.length;
   P.pagina();
   encabezadoPdf(P, S.cfg.nombre, `Calendario. FIFA 2 contra 2 en PS5: ${n} dúos y ${S.cfg.consolas || 3} consolas.`, "Calendario " + actualizadoPdf());
-  let y = seccionPdf(P, 148, "Grupos", T.FORMATOS[n].texto);
-  const gr = S.cfg.grupos, cols = 3, gap = 10, bw = (P.W - 56 - gap * (cols - 1)) / cols, bh = 132;
+  const fmt = d.f, nc = consolasLista().length;
+  let y = seccionPdf(P, 148, fmt.tipo === "liga" ? "Tabla" : fmt.tipo === "doble" ? "Formato" : "Grupos", fmt.tipo === "doble" ? "" : T.textoFormato(fmt, n));
+  if (fmt.tipo === "doble") { y = P.parrafo(28, y + 14, P.W - 56, enMayus(T.textoFormato(fmt, n)) + ". Todos empiezan en la llave de ganadores; quien pierde baja a la de perdedores y, si vuelve a perder, sale.", { t: 9.5, lh: 13 }) + 14; }
+  const gr = S.cfg.grupos, cols = gr.length === 1 ? 1 : 3, gap = 10, bw = (P.W - 56 - gap * (cols - 1)) / cols, bh = 30 + Math.max(4, ...gr.map(g => g.equipos.length)) * 25 + 2;
   gr.forEach((g, i) => {
     const x = 28 + (i % cols) * (bw + gap), yy = y + Math.floor(i / cols) * (bh + gap);
     const filas = T.tablaGrupo(g, d.cal.partidos, S.res), jugado = filas.some(f => f.pj);
     P.rect(x, yy, bw, bh, PC.claro);
     P.rect(x, yy, bw, 22, PC.azul);
-    P.texto(x + 10, yy + 15, `Grupo ${g.id}`, { t: 10, b: true, c: PC.blanco });
+    P.texto(x + 10, yy + 15, nombreGrupo(g), { t: 10, b: true, c: PC.blanco });
     if (jugado) P.texto(x + bw - 10, yy + 15, "Pts", { t: 8, b: true, c: PC.mut, al: "r" });
     filas.forEach((fl, k) => {
       const e = d.eq[fl.id], ry = yy + 30 + k * 25, jug = [e.j1, e.j2].filter(Boolean).join(" y ");
@@ -1429,13 +1634,13 @@ function pdfCalendario(d) {
       if (jugado) P.texto(x + bw - 10, ry + 9, String(fl.pts), { t: 10, b: true, al: "r" });
     });
   });
-  y += Math.ceil(gr.length / cols) * (bh + gap) + 22;
+  y += gr.length ? Math.ceil(gr.length / cols) * (bh + gap) + 22 : 8;
   y = seccionPdf(P, y, "Partidos", "Si hay atrasos, las horas cambian: revisa el horario en vivo.");
-  const xT = 28, wT = 66, wC = (P.W - 56 - wT) / 3, alto = 42;
+  const xT = 28, wT = 66, wC = (P.W - 56 - wT) / nc, alto = 42;
   const cabecera = yy => {
     P.rect(28, yy, P.W - 56, 22, PC.abismo);
     P.texto(xT + 8, yy + 15, "Hora", { t: 8.5, b: true, c: PC.blanco });
-    for (let c = 1; c <= 3; c++) P.texto(xT + wT + (c - 1) * wC + 8, yy + 15, `Consola ${c}`, { t: 8.5, b: true, c: PC.blanco });
+    for (let c = 1; c <= nc; c++) P.texto(xT + wT + (c - 1) * wC + 8, yy + 15, `Consola ${c}`, { t: 8.5, b: true, c: PC.blanco });
     return yy + 22;
   };
   y = cabecera(y);
@@ -1446,7 +1651,7 @@ function pdfCalendario(d) {
     if (t === d.actual) P.rect(28, y, 3, alto, PC.carmesi);
     P.texto(xT + 8, y + 17, d.hora(t), { t: 9.5, b: true });
     P.texto(xT + 8, y + 29, `Turno ${t + 1}`, { t: 7.5, c: PC.gris });
-    for (let c = 1; c < 3; c++) P.linea(xT + wT + c * wC, y + 6, xT + wT + c * wC, y + alto - 6, PC.borde);
+    for (let c = 1; c < nc; c++) P.linea(xT + wT + c * wC, y + 6, xT + wT + c * wC, y + alto - 6, PC.borde);
     for (const m of d.r.partidos.filter(m => m.turno === t)) celdaPdf(P, d, m, xT + wT + (m.consola - 1) * wC, y, wC);
     y += alto;
   });
@@ -1459,7 +1664,7 @@ function pdfDuo(d, id) {
   const e = d.eq[id], g = S.cfg.grupos.find(x => x.equipos.includes(id)), jug = [e.j1, e.j2].filter(Boolean).join(" y ");
   const P = nuevoPdf(`Horario de ${e.nombre}`);
   P.pagina();
-  encabezadoPdf(P, e.nombre, `${jug ? `Jugadores: ${jug}. ` : ""}Grupo ${g.id}.`, `${S.cfg.nombre}, horario ${actualizadoPdf()}`);
+  encabezadoPdf(P, e.nombre, `${jug ? `Jugadores: ${jug}. ` : ""}${g ? nombreGrupo(g) + "." : ""}`, `${S.cfg.nombre}, horario ${actualizadoPdf()}`);
   let y = seccionPdf(P, 148, "Sus partidos", estadoDuo(d, id));
   const mios = d.r.partidos.filter(m => m.l === id || m.v === id).sort((a, b) => a.turno - b.turno);
   const prox = mios.find(m => !T.final(S.res[m.id]));
@@ -1481,21 +1686,23 @@ function pdfDuo(d, id) {
     P.texto(cx[4] - 8, y + 20, res, { t: 9.5, b: true, al: "r", c: vivo || res === "Próximo" ? PC.carmesi : PC.tinta });
     y += 32;
   });
-  y = seccionPdf(P, y + 40, `Grupo ${g.id}`, "Orden: puntos, diferencia de goles y goles a favor");
-  const tc = [28, 58, 300, 348, 396, 444, 492, P.W - 28], cab = ["#", "Dúo", "PJ", "G", "E", "P", "DG", "Pts"];
-  P.rect(28, y, P.W - 56, 22, PC.abismo);
-  cab.forEach((t, i) => i < 2 ? P.texto(tc[i] + 8, y + 15, t, { t: 8.5, b: true, c: PC.blanco }) : P.texto(tc[i] + (i === 7 ? -8 : 30), y + 15, t, { t: 8.5, b: true, c: PC.blanco, al: i === 7 ? "r" : "c" }));
-  y += 22;
-  T.tablaGrupo(g, d.cal.partidos, S.res).forEach((fl, k) => {
-    const mio = fl.id === id, dg = fl.gf - fl.gc;
-    P.rect(28, y, P.W - 56, 26, mio ? PC.resalta : k % 2 === 0 ? PC.claro : PC.blanco);
-    if (mio) P.rect(28, y, 4, 26, PC.azul);
-    P.texto(tc[0] + 10, y + 17, String(k + 1), { t: 9.5, b: true });
-    P.texto(tc[1] + 8, y + 17, d.eq[fl.id].nombre, { t: 9.5, b: mio, max: tc[2] - tc[1] - 16 });
-    [fl.pj, fl.g, fl.e, fl.p, dg > 0 ? "+" + dg : dg].forEach((v, i) => P.texto(tc[i + 2] + 30, y + 17, String(v), { t: 9.5, al: "c" }));
-    P.texto(tc[7] - 8, y + 17, String(fl.pts), { t: 10, b: true, al: "r" });
-    y += 26;
-  });
+  if (g) {
+    y = seccionPdf(P, y + 40, nombreGrupo(g), "Orden: puntos, diferencia de goles y goles a favor");
+    const tc = [28, 58, 300, 348, 396, 444, 492, P.W - 28], cab = ["#", "Dúo", "PJ", "G", "E", "P", "DG", "Pts"];
+    P.rect(28, y, P.W - 56, 22, PC.abismo);
+    cab.forEach((t, i) => i < 2 ? P.texto(tc[i] + 8, y + 15, t, { t: 8.5, b: true, c: PC.blanco }) : P.texto(tc[i] + (i === 7 ? -8 : 30), y + 15, t, { t: 8.5, b: true, c: PC.blanco, al: i === 7 ? "r" : "c" }));
+    y += 22;
+    T.tablaGrupo(g, d.cal.partidos, S.res).forEach((fl, k) => {
+      const mio = fl.id === id, dg = fl.gf - fl.gc;
+      P.rect(28, y, P.W - 56, 26, mio ? PC.resalta : k % 2 === 0 ? PC.claro : PC.blanco);
+      if (mio) P.rect(28, y, 4, 26, PC.azul);
+      P.texto(tc[0] + 10, y + 17, String(k + 1), { t: 9.5, b: true });
+      P.texto(tc[1] + 8, y + 17, d.eq[fl.id].nombre, { t: 9.5, b: mio, max: tc[2] - tc[1] - 16 });
+      [fl.pj, fl.g, fl.e, fl.p, dg > 0 ? "+" + dg : dg].forEach((v, i) => P.texto(tc[i + 2] + 30, y + 17, String(v), { t: 9.5, al: "c" }));
+      P.texto(tc[7] - 8, y + 17, String(fl.pts), { t: 10, b: true, al: "r" });
+      y += 26;
+    });
+  }
   reglasPdf(P, y + 30);
   piesPdf(P);
   return P.bytes();
@@ -1536,8 +1743,8 @@ function render() {
   const actual = k => k === vista ? ' aria-current="page"' : "";
   if (KIOSCO.includes(vista)) { $("#nav").innerHTML = ""; $("#tabbar").innerHTML = ""; $("#nav-adm").innerHTML = ""; }
   else {
-    $("#nav").innerHTML = PUBLICAS.map(([k, t]) => `<a href="#${k}"${actual(k)}>${t}</a>`).join("");
-    $("#tabbar").innerHTML = PUBLICAS.map(([k, t, i]) => `<a href="#${k}"${actual(k)}>${ICO[i]}<span>${t}</span></a>`).join("");
+    $("#nav").innerHTML = publicas().map(([k, t]) => `<a href="#${k}"${actual(k)}>${t}</a>`).join("");
+    $("#tabbar").innerHTML = publicas().map(([k, t, i]) => `<a href="#${k}"${actual(k)}>${ICO[i]}<span>${t}</span></a>`).join("");
     $("#nav-adm").innerHTML = S.esDueno ? [["organizar", "Organizar"], ["registro", "Registro"], ["pantalla", "Pantalla grande"], ["ayudante", "Ayudantes"]].map(([k, t]) => `<a href="#${k}"${actual(k)}>${t}</a>`).join("") : "";
   }
   let html;
@@ -1675,9 +1882,11 @@ document.addEventListener("click", async ev => {
     case "otro-duo": S.miDuo = ""; LS.set("pch-miduo", ""); render(); return $("#buscar-duo")?.focus();
     case "sortear": {
       const eqs = parsear(S.borrador.texto);
-      if (!T.FORMATOS[eqs.length]) return toast("Tienen que ser 16, 20 o 24 dúos.");
+      const ops = T.opciones(eqs.length);
+      if (!ops.length) return toast("Tienen que ser de 6 a 9 dúos, o 16, 20 o 24.");
       if (eqs.length !== new Set(eqs.map(e => e.nombre.toLowerCase())).size) return toast("Hay nombres de dúo repetidos.");
-      S.preview = { equipos: eqs, grupos: T.sortearGrupos(eqs.map(e => e.id)) };
+      const fmt = ops.find(x => x.id === S.borrador.formato) || ops[0];
+      S.preview = { equipos: eqs, formato: fmt.id, ...T.sortear(eqs.map(e => e.id), fmt) };
       return render();
     }
     case "volver": S.preview = null; return render();
@@ -1686,7 +1895,7 @@ document.addEventListener("click", async ev => {
     case "publicar": {
       if (S.cfg && !(await confirmar("¿Reemplazar el torneo?", "Se borrarán del calendario todos los resultados cargados hasta ahora.", "Publicar"))) return;
       const B = S.borrador, minT = Math.max(10, Math.min(30, parseInt(B.minTurno, 10) || 15));
-      const cfg = { nombre: (B.nombre || "Torneo").slice(0, 40), inicio: /^\d\d:\d\d$/.test(B.inicio) ? B.inicio : "08:00", minTurno: minT, consolas: 3,
+      const cfg = { nombre: (B.nombre || "Torneo").slice(0, 40), inicio: /^\d\d:\d\d$/.test(B.inicio) ? B.inicio : "08:00", minTurno: minT, consolas: +B.consolas === 3 ? 3 : 2, formato: S.preview.formato, sorteo: S.preview.sorteo || null,
         equipos: S.preview.equipos, grupos: S.preview.grupos, gen: Date.now().toString(36) };
       S.ocupado = true;
       try {
@@ -1739,12 +1948,14 @@ document.addEventListener("input", ev => {
     S.err = null; ev.target.removeAttribute("aria-invalid"); ev.target.removeAttribute("aria-describedby"); ev.target.closest("label")?.nextElementSibling?.classList.contains("err") && ev.target.closest("label").nextElementSibling.remove();
   }
   if (!S.borrador) return;
-  if (id === "f-texto") { S.borrador.texto = ev.target.value; const c = $("#conteo"); if (c) c.innerHTML = conteo(); }
+  if (id === "f-texto") { S.borrador.texto = ev.target.value; const c = $("#conteo"); if (c) c.innerHTML = conteo(); const fm = $("#formatos"); if (fm) fm.innerHTML = selectorFormato(); }
   if (id === "f-nombre") S.borrador.nombre = ev.target.value;
   if (id === "f-inicio") S.borrador.inicio = ev.target.value;
-  if (id === "f-min") S.borrador.minTurno = ev.target.value;
+  if (id === "f-min") { S.borrador.minTurno = ev.target.value; const fm = $("#formatos"); if (fm) fm.innerHTML = selectorFormato(); }
 });
 document.addEventListener("change", ev => {
+  if (ev.target.name === "formato" && S.borrador) S.borrador.formato = ev.target.value;
+  if (ev.target.name === "consolas" && S.borrador) { S.borrador.consolas = +ev.target.value; const fm = $("#formatos"); if (fm) fm.innerHTML = selectorFormato(); }
   if (ev.target.id === "sel-duo") { S.miDuo = ev.target.value; LS.set("pch-miduo", S.miDuo); ev.target.blur(); render(); }
   if (ev.target.id === "sel-turno") { S.turnoCambio = +ev.target.value; ev.target.blur(); render(); $("#sel-turno")?.focus(); }
 });
@@ -1790,7 +2001,7 @@ function usarLocal() {
   // con un cambio de metadatos; sin esto, la confirmación del servidor nunca llega y saldría un falso aviso de conexión.
   db.doc("torneo/config").onSnapshot({ includeMetadataChanges: true }, s => {
     const x = s.exists ? s.data() : null;
-    S.cfg = x && Array.isArray(x.equipos) && Array.isArray(x.grupos) && T.FORMATOS[x.equipos.length] ? x : null;
+    S.cfg = x && Array.isArray(x.equipos) && Array.isArray(x.grupos) && T.formato(x) ? x : null;
     if (!s.metadata.fromCache) { listo = true; clearTimeout(espera); S.aviso = ""; }
     recalcRes(); llego("cfg");
   }, () => { S.aviso = "Se perdió la conexión con los datos. Recarga la página."; render(); });
