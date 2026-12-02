@@ -720,6 +720,8 @@ const T = (() => {
     const primeros = tablas.map(t => ({ ...t.filas[0], grupo: t.g, pos: 1 })).sort(compararCruzado);
     const segundos = tablas.map(t => ({ ...t.filas[1], grupo: t.g, pos: 2 })).sort(compararCruzado);
     const terceros = f.terceros ? tablas.map(t => ({ ...t.filas[2], grupo: t.g, pos: 3 })).sort(compararCruzado).slice(0, f.terceros) : [];
+    /* Con 12 dúos el orden es por rendimiento entre todos los grupos: el mejor de todos juega contra el peor clasificado */
+    if (f.id === "12") return { semillas: primeros.concat(segundos, terceros).sort(compararCruzado), segundos, tablas };
     return { semillas: primeros.concat(segundos.slice(0, f.segundos), terceros), segundos, tablas };
   }
 
@@ -729,10 +731,12 @@ const T = (() => {
   }
 
   /* Cruces de cuartos: 1-8, 4-5 (lado A) · 2-7, 3-6 (lado B), evitando rivales del mismo grupo */
-  function cruces(semillas) {
+  function cruces(semillas, estricto = false) {
     const altos = semillas.slice(0, 4), bajos = semillas.slice(4, 8);
     let mejor = null, costoMin = Infinity;
-    for (const p of permutaciones([0, 1, 2, 3])) {
+    /* estricto: 1º contra 8º, 2º contra 7º, 3º contra 6º y 4º contra 5º, aunque sean del mismo grupo */
+    if (estricto) mejor = [3, 2, 1, 0];
+    for (const p of estricto ? [] : permutaciones([0, 1, 2, 3])) {
       if (p.some((j, i) => bajos[j].grupo === altos[i].grupo)) continue;
       const costo = p.reduce((s, j, i) => s + Math.abs(j - (3 - i)), 0);
       if (costo < costoMin) { costoMin = costo; mejor = p; }
@@ -760,7 +764,7 @@ const T = (() => {
     if (f.id === "ligafinal") return { F: [s[0], s[1]], P3: [s[2], s[3]] };
     if (f.id === "g8") { const [A, B] = info.tablas.map(t => t.filas.map(x => x.id)); return { SF1: [A[0], B[1]], SF2: [B[0], A[1]] }; }
     if (f.tipo === "doble") return { W1: [s[0], s[1]], W2: [s[2], s[3]], W3: [s[4], s[5]], W4: [s[6], s[7]] };
-    const c = cruces(info.semillas);
+    const c = cruces(info.semillas, f.id === "12");
     return Object.fromEntries(["QF1", "QF2", "QF3", "QF4"].map(k => [k, [c[k][0].id, c[k][1].id]]));
   }
 
