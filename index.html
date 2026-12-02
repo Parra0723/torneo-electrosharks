@@ -267,6 +267,9 @@ body[data-vista=pantalla] .dbl-fila{grid-template-columns:repeat(5,minmax(0,1fr)
 body[data-vista=pantalla] .dbl-col.doble{grid-column:span 2}
 body[data-vista=pantalla] .dbl-col.doble .dbl-cajas{grid-template-columns:repeat(2,minmax(0,1fr))}
 fieldset.formatos,fieldset.consolas{margin:0;padding:0;border:0;display:grid;gap:8px;min-width:0}
+details.manual{margin:0 0 14px;border:1px solid var(--b2);border-radius:12px;padding:10px 14px;background:var(--s1)}
+details.manual summary{cursor:pointer;font-weight:700}
+details.manual textarea{min-height:0;font-family:inherit}
 fieldset.consolas{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
 fieldset.consolas legend{float:left;width:100%}
 fieldset legend{padding:0;margin-bottom:8px;font-weight:700;font-size:15px}
@@ -805,7 +808,7 @@ const T = (() => {
   }
 
   /* Partidos que se pueden jugar en el lugar de aId (el de aId pasa al lugar del elegido).
-     Solo partidos sin empezar, de un turno posterior y de la misma fase; nadie puede jugar dos veces en un turno
+     Cualquier partido sin empezar, de otro turno o fase; nadie puede jugar dos veces en un turno
      y en la fase final cada partido va después de los que le dan sus rivales.
      seguidos: dúos que con el cambio jugarían más turnos seguidos que antes. */
   function opcionesCambio(partidos, res, aId) {
@@ -819,7 +822,7 @@ const T = (() => {
     };
     const out = [];
     for (const b of partidos) {
-      if (b.id === a.id || b.turno <= a.turno || res[b.id] || !b.l || !b.v || (a.fase === "G") !== (b.fase === "G")) continue;
+      if (b.id === a.id || b.turno === a.turno || res[b.id] || !b.l || !b.v) continue;
       const ps = partidos.map(m => m.id === a.id ? { ...m, turno: b.turno, consola: b.consola } : m.id === b.id ? { ...m, turno: a.turno, consola: a.consola } : m);
       const choca = (t, x) => ps.some(m => m.turno === t && m.id !== x.id && de(m).some(e => e === x.l || e === x.v));
       if (choca(a.turno, b) || choca(b.turno, a)) continue;
@@ -1317,8 +1320,9 @@ V.organizar = d => {
     const lista = ids => `<ol style="margin:8px 0 0;padding-left:22px">${ids.map(id => `<li>${nm(id)}</li>`).join("")}</ol>`;
     const cuerpo = f.tipo === "doble"
       ? `<div class="grid g3">${[0, 1, 2, 3].map(i => `<div class="card"><h3>Ronda 1, partido ${i + 1}</h3><p style="margin:8px 0 0"><b>${nm(S.preview.sorteo[i * 2])}</b><br>contra<br><b>${nm(S.preview.sorteo[i * 2 + 1])}</b></p></div>`).join("")}</div>`
-      : `<div class="grid g3">${S.preview.grupos.map(g => `<div class="card"><h3>${f.tipo === "liga" ? "Los " + n + " dúos" : "Grupo " + g.id}</h3>${lista(g.equipos)}</div>`).join("")}</div>`;
-    return `<h2>${f.tipo === "doble" ? "Así quedó la llave" : f.tipo === "liga" ? "Así quedó la lista" : "Así quedaron los grupos"}</h2><p class="sub">${esc(enMayus(T.textoFormato(f, n)))}. ${f.tipo === "liga" ? "En este formato no hace falta sortear: todos juegan contra todos." : "Si no te gusta, vuelve a sortear."}</p>
+      : f.tipo === "liga" ? `<div class="grid g3">${S.preview.grupos.map(g => `<div class="card"><h3>Los ${n} dúos</h3>${lista(g.equipos)}</div>`).join("")}</div>`
+      : vistaGrupos(S.preview, nm);
+    return `<h2>${f.tipo === "doble" ? "Así quedó la llave" : f.tipo === "liga" ? "Así quedó la lista" : "Así quedaron los grupos"}</h2><p class="sub">${esc(enMayus(T.textoFormato(f, n)))}. ${f.tipo === "liga" ? "En este formato no hace falta sortear: todos juegan contra todos." : "Si no te gusta, vuelve a sortear o cambia a un dúo de grupo con su lista."}</p>
       ${cuerpo}
       <div class="fila" style="margin-top:18px"><button class="btn pri" data-acc="publicar">Publicar torneo</button>${f.tipo === "liga" ? "" : '<button class="btn" data-acc="sortear">Volver a sortear</button>'}<button class="btn" data-acc="volver">Editar la lista</button></div>
       ${S.cfg ? `<p class="mal" style="margin-top:14px">Al publicar se reemplaza el torneo actual y sus resultados.</p>` : ""}`;
@@ -1344,6 +1348,29 @@ function parsear(texto) {
     return { id: "e" + (i + 1), nombre: nombre.slice(0, 40), j1: (j1 || "").slice(0, 30), j2: (j2 || "").slice(0, 30) };
   });
 }
+/* Vista de grupos con una lista para mover cada dúo a otro grupo (libre; al publicar cada grupo tiene que tener 4) */
+function vistaGrupos(pv, nm) {
+  const letras = pv.grupos.map(g => g.id), tam = pv.grupos.map(g => g.equipos.length);
+  const aviso = tam.some(t => t !== 4) ? `<p class="mal" style="margin:12px 0 0">Hay grupos con ${tam.join(", ")} dúos. Cada grupo tiene que tener 4 para publicar.</p>` : "";
+  return `<div class="grid g3">${pv.grupos.map(g => `<div class="card"><h3>Grupo ${g.id}</h3><ol class="mover-l">${g.equipos.map(id => `<li><span>${nm(id)}</span>
+    <select data-mover="${esc(id)}" aria-label="Grupo de ${nm(id)}">${letras.map(l => `<option value="${l}"${l === g.id ? " selected" : ""}>Grupo ${l}</option>`).join("")}</select></li>`).join("")}</ol></div>`).join("")}</div>${aviso}`;
+}
+/* Lee "Grupo A" + 4 dúos por grupo; cada dúo tiene que estar exactamente una vez */
+function leerGrupos(texto, eqs) {
+  const porNombre = Object.fromEntries(eqs.map(e => [norm(e.nombre), e.id])), grupos = [];
+  for (const l of texto.split("\n").map(s => s.trim()).filter(Boolean)) {
+    const m = l.match(/^grupo\s+([a-z])\s*$/i);
+    if (m) { grupos.push({ id: m[1].toUpperCase(), equipos: [] }); continue; }
+    const id = porNombre[norm(l)];
+    if (!grupos.length) return { error: "Empieza con la línea \"Grupo A\"." };
+    if (!id) return { error: `"${l}" no está en la lista de dúos. Escríbelo igual que en la lista.` };
+    grupos[grupos.length - 1].equipos.push(id);
+  }
+  const usados = grupos.flatMap(g => g.equipos);
+  if (grupos.length !== 4 || grupos.some(g => g.equipos.length !== 4)) return { error: "Tienen que ser 4 grupos de 4 dúos." };
+  if (usados.length !== eqs.length || new Set(usados).size !== eqs.length) return { error: "Cada dúo tiene que estar en un solo grupo." };
+  return { grupos };
+}
 function conteo() {
   const eqs = parsear(S.borrador?.texto || ""), n = eqs.length, ops = T.opciones(n);
   if (n !== new Set(eqs.map(e => e.nombre.toLowerCase())).size) return `<span class="mal">${n} dúos: hay nombres repetidos</span>`;
@@ -1357,7 +1384,9 @@ function selectorFormato() {
   if (!ops.length) return "";
   if (!ops.some(f => f.id === B.formato)) B.formato = ops[0].id;
   const nc = +B.consolas === 3 ? 3 : 2, mt = Math.max(10, Math.min(30, parseInt(B.minTurno, 10) || 15));
-  return `<fieldset class="formatos"><legend>Formato del torneo</legend>${ops.map(f => {
+  const manual = n === 16 ? `<details class="manual"><summary>Grupos a mano (opcional)</summary><p class="muted" style="font-size:14px;margin:8px 0">Escribe "Grupo A" y debajo los 4 dúos de ese grupo, uno por línea. Usa exactamente el nombre del dúo.</p>
+    <textarea id="f-grupos" rows="12" placeholder="Grupo A&#10;Ceballos y Adriano&#10;Mauricio y Jeanpaul&#10;Los MessiRonaldo&#10;Pomposos FC">${esc(B.grupos || "")}</textarea></details>` : "";
+  return `${manual}<fieldset class="formatos"><legend>Formato del torneo</legend>${ops.map(f => {
     const e = T.estimar(f, n, nc, mt), largo = e.minutos > 360;
     return `<label class="fmt"><input type="radio" name="formato" value="${f.id}"${f.id === B.formato ? " checked" : ""}><span><b>${esc(f.nombre)}</b>
       <small>${esc(enMayus(T.textoFormato(f, n)))}.</small><small class="${largo ? "mal" : "ok"}">Dura cerca de ${esc(duracion(e.minutos))}, ${e.partidos} partidos${largo ? ". Se pasa de 6 horas" : ""}.</small></span></label>`;
@@ -1886,6 +1915,12 @@ document.addEventListener("click", async ev => {
       if (!ops.length) return toast("Tienen que ser de 6 a 9 dúos, o 16, 20 o 24.");
       if (eqs.length !== new Set(eqs.map(e => e.nombre.toLowerCase())).size) return toast("Hay nombres de dúo repetidos.");
       const fmt = ops.find(x => x.id === S.borrador.formato) || ops[0];
+      if (fmt.id === "16" && (S.borrador.grupos || "").trim()) {
+        const g = leerGrupos(S.borrador.grupos, eqs);
+        if (g.error) return toast(g.error);
+        S.preview = { equipos: eqs, formato: fmt.id, grupos: g.grupos };
+        return render();
+      }
       S.preview = { equipos: eqs, formato: fmt.id, ...T.sortear(eqs.map(e => e.id), fmt) };
       return render();
     }
@@ -1893,6 +1928,8 @@ document.addEventListener("click", async ev => {
     case "cancelar": S.rehacer = false; S.preview = null; S.borrador = null; return render();
     case "rehacer": S.rehacer = true; S.borrador = null; S.preview = null; return render();
     case "publicar": {
+      if (S.preview.grupos && T.formato({ formato: S.preview.formato, equipos: S.preview.equipos })?.tipo === "grupos" && S.preview.grupos.some(g => g.equipos.length !== 4))
+        return toast("Cada grupo tiene que tener 4 dúos.");
       if (S.cfg && !(await confirmar("¿Reemplazar el torneo?", "Se borrarán del calendario todos los resultados cargados hasta ahora.", "Publicar"))) return;
       const B = S.borrador, minT = Math.max(10, Math.min(30, parseInt(B.minTurno, 10) || 15));
       const cfg = { nombre: (B.nombre || "Torneo").slice(0, 40), inicio: /^\d\d:\d\d$/.test(B.inicio) ? B.inicio : "08:00", minTurno: minT, consolas: +B.consolas === 3 ? 3 : 2, formato: S.preview.formato, sorteo: S.preview.sorteo || null,
@@ -1951,9 +1988,15 @@ document.addEventListener("input", ev => {
   if (id === "f-texto") { S.borrador.texto = ev.target.value; const c = $("#conteo"); if (c) c.innerHTML = conteo(); const fm = $("#formatos"); if (fm) fm.innerHTML = selectorFormato(); }
   if (id === "f-nombre") S.borrador.nombre = ev.target.value;
   if (id === "f-inicio") S.borrador.inicio = ev.target.value;
+  if (id === "f-grupos") S.borrador.grupos = ev.target.value;
   if (id === "f-min") { S.borrador.minTurno = ev.target.value; const fm = $("#formatos"); if (fm) fm.innerHTML = selectorFormato(); }
 });
 document.addEventListener("change", ev => {
+  if (ev.target.dataset && ev.target.dataset.mover && S.preview) {
+    const id = ev.target.dataset.mover, a = S.preview.grupos.find(g => g.equipos.includes(id)), b = S.preview.grupos.find(g => g.id === ev.target.value);
+    if (a && b && a !== b) { a.equipos = a.equipos.filter(x => x !== id); b.equipos = [...b.equipos, id]; }
+    return render();
+  }
   if (ev.target.name === "formato" && S.borrador) S.borrador.formato = ev.target.value;
   if (ev.target.name === "consolas" && S.borrador) { S.borrador.consolas = +ev.target.value; const fm = $("#formatos"); if (fm) fm.innerHTML = selectorFormato(); }
   if (ev.target.id === "sel-duo") { S.miDuo = ev.target.value; LS.set("pch-miduo", S.miDuo); ev.target.blur(); render(); }
