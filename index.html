@@ -447,6 +447,7 @@ body[data-vista=pantalla] .pie,body[data-vista=pantalla] .nav-adm,body[data-vist
 .kz .gmini.una .card.mini td{font-size:20px}
 html.ajustado .kz[data-nc="2"] .bug-nom{font-size:34px}
 .kz-ko .llave-esc{margin-top:28px}
+.kz-ko>p.sub{margin-top:24px}
 .podio{--sl:28px;display:grid;grid-template-columns:150px minmax(0,1fr) auto;background:var(--hielo);color:var(--tinta);border-radius:16px;overflow:hidden;margin-top:6px;box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
 .podio-copa{display:grid;place-items:center;padding-right:var(--sl);background:var(--azul);clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
 .podio-copa .copa{width:84px;height:84px}
@@ -575,9 +576,11 @@ const T = (() => {
     ligafinal: { id: "ligafinal", nombre: "Todos contra todos y final directa", duos: [6, 7, 8, 9], tipo: "liga", paso: 4, ko: KO_LIGA_FINAL, llave: "final", minimo: n => n - 1,
       texto: n => `todos contra todos (${n - 1} partidos por dúo); el 1º y el 2º juegan la final y el 3º y el 4º el tercer puesto` },
     g8: { id: "g8", nombre: "2 grupos de 4 y semifinales cruzadas", duos: [8], tipo: "grupos", grupos: 2, segundos: 2, ko: KO_G8, llave: "corta", minimo: 3, texto: "2 grupos de 4: pasan los 2 primeros de cada grupo a semifinales cruzadas" },
+    12: { id: "12", nombre: "3 grupos de 4, sin final", duos: [12], tipo: "grupos", grupos: 3, segundos: 0, ko: [], llave: "ninguna", minimo: 3,
+      texto: "3 grupos de 4: todos juegan 3 partidos; gana el dúo con más puntos en toda la tabla" },
     doble: { id: "doble", nombre: "Eliminación doble", duos: [8], tipo: "doble", grupos: 0, ko: KO_DOBLE, llave: "doble", minimo: 2, tercero: "L6", texto: "eliminación doble: un dúo sale cuando pierde por segunda vez" },
   };
-  const ORDEN = ["liga", "ligafinal", "g8", "doble", "16", "20", "24"];
+  const ORDEN = ["liga", "ligafinal", "g8", "doble", "12", "16", "20", "24"];
 
   /* Formato de un torneo: el que eligió el organizador o, en los torneos viejos, el que toca por la cantidad de dúos */
   function formato(cfg) {
@@ -750,6 +753,7 @@ const T = (() => {
 
   /* Primeros cruces de la fase final: { idPartido: [dúo local, dúo visitante] } */
   function primerosCruces(f, cfg, info) {
+    if (!f.ko.length) return {};
     const s = info.semillas.map(x => x.id);
     if (f.id === "liga") return { SF1: [s[0], s[3]], SF2: [s[1], s[2]] };
     if (f.id === "ligafinal") return { F: [s[0], s[1]], P3: [s[2], s[3]] };
@@ -777,6 +781,10 @@ const T = (() => {
     const lose = id => { const w = win(id); return w ? (w === por[id].l ? por[id].v : por[id].l) : null; };
     for (const k of f.ko) for (const [lado, s] of [["l", k.a], ["v", k.b]]) {
       if (s.w) por[k.id][lado] = win(s.w); else if (s.p) por[k.id][lado] = lose(s.p);
+    }
+    if (f.llave === "ninguna") {
+      const s = info ? info.semillas : [];
+      return { partidos: ps, por, info, formato: f, campeon: s[0] ? s[0].id : null, subcampeon: s[1] ? s[1].id : null, tercero: s[2] ? s[2].id : null };
     }
     const tercero = por.P3 ? win("P3") : f.tercero ? lose(f.tercero) : null;
     return { partidos: ps, por, info, formato: f, campeon: win("F"), subcampeon: lose("F"), tercero };
@@ -981,7 +989,7 @@ function tabla(d, g, mini) {
 function leyenda() {
   const f = T.formato(S.cfg);
   if (f.id === "ligafinal") return `<div class="leyenda"><span><i style="background:var(--ok)"></i>Juega la final</span><span><i class="q2" style="background:var(--acc)"></i>Juega por el tercer puesto</span></div>`;
-  return `<div class="leyenda"><span><i style="background:var(--ok)"></i>Pasa a ${f.llave === "completa" ? "cuartos" : "semifinales"}</span>${f.tipo === "grupos" && f.segundos < f.grupos ? `<span><i class="q2" style="background:var(--acc)"></i>Pelea por ser de los ${f.segundos} mejores segundos</span>` : ""}</div>`;
+  return `<div class="leyenda"><span><i style="background:var(--ok)"></i>Pasa a ${f.llave === "completa" ? "cuartos" : "semifinales"}</span>${f.tipo === "grupos" && f.segundos > 0 && f.segundos < f.grupos ? `<span><i class="q2" style="background:var(--acc)"></i>Pelea por ser de los ${f.segundos} mejores segundos</span>` : ""}</div>`;
 }
 
 /* ---------- Llave (bracket) ---------- */
@@ -1006,6 +1014,7 @@ function llave(d, sinCampeon) {
   const top = c && sinCampeon ? `<div class="campeon"><span class="lbl">Final</span></div>`
     : c ? `<div class="campeon">${COPA}<span class="lbl">Campeón</span><b>${nom(d, c)}</b></div>` : `<div class="campeon off">${COPA}<span class="lbl">Final</span></div>`;
   if (tipo === "doble") return llaveDoble(d, c, sinCampeon);
+  if (tipo === "ninguna") return `<p class="sub">Este formato no tiene fase final: al terminar los grupos gana el dúo con más puntos en toda la tabla.</p>`;
   if (tipo === "final") return `<div class="llave-final">${top}${caja(d, "F")}<div class="lf-p3">${caja(d, "P3")}</div></div>`;
   if (tipo === "corta") {
     const espejo = `<div class="scroll llave-esc">
@@ -1109,6 +1118,7 @@ function pasosFormato(f, n) {
   if (f.id === "liga") return [["Todos contra todos", tabla], ["Semifinales", "Los 4 primeros de la tabla: el 1º contra el 4º y el 2º contra el 3º."], ["Final y tercer puesto", juntos]];
   if (f.id === "ligafinal") return [["Todos contra todos", tabla], ["Final y tercer puesto", "El 1º y el 2º de la tabla juegan la final; el 3º y el 4º, el tercer puesto. " + juntos]];
   if (f.id === "g8") return [["Fase de grupos", "2 grupos de 4 dúos. Cada dúo juega 3 partidos."], ["Semifinales cruzadas", "El 1º de cada grupo juega contra el 2º del otro grupo."], ["Final y tercer puesto", juntos]];
+  if (f.llave === "ninguna") return [["Fase de grupos", "3 grupos de 4 dúos. Cada dúo juega 3 partidos, todos en 2 consolas."], ["Campeón", "Al terminar, gana el dúo con más puntos en toda la tabla. Desempate: diferencia de goles, goles a favor y resultado entre ellos."]];
   if (f.tipo === "doble") return [["Llave de ganadores", "Todos empiezan aquí. Quien gana sigue arriba; quien pierde baja a la llave de perdedores."], ["Llave de perdedores", "Aquí, el que pierde queda eliminado. Cada dúo juega al menos 2 partidos."], ["Gran final", "El mejor de cada llave juega por el campeonato. No hay revancha."]];
   return [["Fase de grupos", `${enMayus(T.textoFormato(f, n))}. Cada dúo juega 3 partidos.`], ["Cuartos de final", "Se cruzan los 8 clasificados, sin repetir rivales del mismo grupo."], ["Semifinales", "Los 4 ganadores pelean por un lugar en la final."], ["Final y tercer puesto", "La final se juega sola, para que todos la vean."]];
 }
@@ -1201,7 +1211,7 @@ function estadoDuo(d, id) {
   if (d.r.tercero === id) return "Tercer lugar";
   const liga = d.f.tipo === "liga";
   if (!d.r.info) return liga ? "Jugando todos contra todos" : "Jugando la fase de grupos";
-  if (!d.r.info.semillas.some(s => s.id === id)) return liga ? "Terminó fuera de los 4 primeros" : "Eliminado en grupos";
+  if (!d.r.info.semillas.some(s => s.id === id)) return liga ? "Terminó fuera de los 4 primeros" : d.f.llave === "ninguna" ? "Fuera del podio" : "Eliminado en grupos";
   for (const k of d.f.ko.map(x => x.id).reverse()) {
     const m = d.r.por[k]; if (m.l !== id && m.v !== id) continue;
     const w = T.ganadorKO(m, S.res[k]);
@@ -1209,6 +1219,7 @@ function estadoDuo(d, id) {
     if (w !== id && m.fase === "QF") return "Eliminado en cuartos";
     if (w !== id && m.fase === "L") return "Eliminado";
   }
+  if (d.f.llave === "ninguna") return "Fuera del podio";
   return d.f.tipo === "doble" ? "Sigue en el torneo" : "Clasificado a la fase final";
 }
 V.calendario = d => {
@@ -1224,7 +1235,7 @@ V.grupos = d => {
   const f = d.f;
   if (f.tipo === "doble") return `<h2>Llave</h2><p class="sub">En eliminación doble no hay tablas: todo se decide en la llave.</p><p><a class="btn pri" href="#llave">Ver la llave</a></p>`;
   let seg = "";
-  if (f.tipo === "grupos" && f.segundos < f.grupos) {
+  if (f.tipo === "grupos" && f.segundos > 0 && f.segundos < f.grupos) {
     const lista = S.cfg.grupos.map(g => ({ ...T.tablaGrupo(g, d.cal.partidos, S.res)[1], grupo: g.id }))
       .sort((a, b) => (b.pts - a.pts) || ((b.gf - b.gc) - (a.gf - a.gc)) || (b.gf - a.gf) || (a.grupo < b.grupo ? -1 : 1));
     seg = `<h3 style="margin:26px 0 6px">Tabla de segundos</h3><p class="sub" style="margin:0 0 10px">Pasan los ${f.segundos} mejores: puntos, diferencia de goles y goles a favor.</p>
@@ -1339,7 +1350,7 @@ V.organizar = d => {
       <div class="card"><b>Formatos</b><ul style="margin:8px 0 0;padding-left:20px"><li><b>6 a 9 dúos:</b> todos contra todos con semifinales o final directa; con 8 dúos también 2 grupos de 4 o eliminación doble.</li><li><b>16, 20 o 24 dúos:</b> grupos de 4 y cuartos de final.</li></ul>
         <p class="muted" style="font-size:14px">Un turno = 8 min de juego + elegir equipos y cambiar jugadores. Al lado de cada formato verás cuánto dura con las consolas que elijas.</p></div>
       <div class="card"><b>¿Quieres probar primero?</b><p class="muted" style="margin:6px 0 10px;font-size:14px">Llena la lista con dúos de ejemplo.</p>
-        <div class="fila">${[6, 7, 8, 9, 16, 20, 24].map(n => `<button class="btn" data-ej="${n}">${n} dúos</button>`).join("")}</div></div></div></div>`;
+        <div class="fila">${[6, 7, 8, 9, 12, 16, 20, 24].map(n => `<button class="btn" data-ej="${n}">${n} dúos</button>`).join("")}</div></div></div></div>`;
 };
 function parsear(texto) {
   return texto.split("\n").map(s => s.trim()).filter(Boolean).map((l, i) => {
@@ -1622,7 +1633,7 @@ function celdaPdf(P, d, m, x, y, w) {
 }
 function reglasPdf(P, y) {
   const f = T.formato(S.cfg), n = S.cfg.equipos.length;
-  const despues = f.llave === "completa" ? "Después: cuartos, semifinales, tercer puesto y final." : f.id === "liga" ? "Después: semifinales, tercer puesto y final."
+  const despues = f.llave === "ninguna" ? "Gana el dúo con más puntos en toda la tabla." : f.llave === "completa" ? "Después: cuartos, semifinales, tercer puesto y final." : f.id === "liga" ? "Después: semifinales, tercer puesto y final."
     : f.id === "ligafinal" ? "Después: la final y el tercer puesto." : f.id === "g8" ? "Después: semifinales cruzadas, tercer puesto y final." : "Quien pierde dos veces sale; el mejor de cada llave juega la gran final.";
   const reglas = [
     `${enMayus(T.textoFormato(f, n))}. ${despues}`,
