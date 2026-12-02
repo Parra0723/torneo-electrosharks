@@ -8,6 +8,7 @@ Página para organizar un torneo de FIFA 2v2 en PS5 con 2 o 3 consolas (se elige
 |---|---|
 | 6 a 9 | Todos contra todos y semifinales (con tercer puesto y final a la vez) · Todos contra todos y final directa (final y tercer puesto a la vez) |
 | 8 | Además: 2 grupos de 4 con semifinales cruzadas · Eliminación doble (llave de ganadores y de perdedores, sin revancha) |
+| 12 | 3 grupos de 4: pasan los 2 primeros de cada grupo y los 2 mejores terceros a cuartos |
 | 16, 20, 24 | Grupos de 4 y cuartos de final, semifinales, tercer puesto y final |
 
 Al escribir la lista, el panel muestra cuánto dura cada formato con las consolas elegidas. La pantalla grande muestra un marcador por consola, en vivo.

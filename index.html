@@ -576,8 +576,8 @@ const T = (() => {
     ligafinal: { id: "ligafinal", nombre: "Todos contra todos y final directa", duos: [6, 7, 8, 9], tipo: "liga", paso: 4, ko: KO_LIGA_FINAL, llave: "final", minimo: n => n - 1,
       texto: n => `todos contra todos (${n - 1} partidos por dúo); el 1º y el 2º juegan la final y el 3º y el 4º el tercer puesto` },
     g8: { id: "g8", nombre: "2 grupos de 4 y semifinales cruzadas", duos: [8], tipo: "grupos", grupos: 2, segundos: 2, ko: KO_G8, llave: "corta", minimo: 3, texto: "2 grupos de 4: pasan los 2 primeros de cada grupo a semifinales cruzadas" },
-    12: { id: "12", nombre: "3 grupos de 4, sin final", duos: [12], tipo: "grupos", grupos: 3, segundos: 0, ko: [], llave: "ninguna", minimo: 3,
-      texto: "3 grupos de 4: todos juegan 3 partidos; gana el dúo con más puntos en toda la tabla" },
+    12: { id: "12", nombre: "3 grupos de 4 y cuartos de final", duos: [12], tipo: "grupos", grupos: 3, segundos: 3, terceros: 2, ko: KO_COMPLETO, llave: "completa", minimo: 3,
+      texto: "3 grupos de 4: pasan los 2 primeros de cada grupo y los 2 mejores terceros a cuartos" },
     doble: { id: "doble", nombre: "Eliminación doble", duos: [8], tipo: "doble", grupos: 0, ko: KO_DOBLE, llave: "doble", minimo: 2, tercero: "L6", texto: "eliminación doble: un dúo sale cuando pierde por segunda vez" },
   };
   const ORDEN = ["liga", "ligafinal", "g8", "doble", "12", "16", "20", "24"];
@@ -719,7 +719,8 @@ const T = (() => {
     if (f.tipo === "liga") return { semillas: tablas[0].filas.slice(0, f.paso).map((x, i) => ({ ...x, grupo: "L", pos: i + 1 })), segundos: [], tablas };
     const primeros = tablas.map(t => ({ ...t.filas[0], grupo: t.g, pos: 1 })).sort(compararCruzado);
     const segundos = tablas.map(t => ({ ...t.filas[1], grupo: t.g, pos: 2 })).sort(compararCruzado);
-    return { semillas: primeros.concat(segundos.slice(0, f.segundos)), segundos, tablas };
+    const terceros = f.terceros ? tablas.map(t => ({ ...t.filas[2], grupo: t.g, pos: 3 })).sort(compararCruzado).slice(0, f.terceros) : [];
+    return { semillas: primeros.concat(segundos.slice(0, f.segundos), terceros), segundos, tablas };
   }
 
   function permutaciones(a) {
