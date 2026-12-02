@@ -719,7 +719,10 @@ const T = (() => {
     if (f.tipo === "liga") return { semillas: tablas[0].filas.slice(0, f.paso).map((x, i) => ({ ...x, grupo: "L", pos: i + 1 })), segundos: [], tablas };
     const primeros = tablas.map(t => ({ ...t.filas[0], grupo: t.g, pos: 1 })).sort(compararCruzado);
     const segundos = tablas.map(t => ({ ...t.filas[1], grupo: t.g, pos: 2 })).sort(compararCruzado);
-    const terceros = f.terceros ? tablas.map(t => ({ ...t.filas[2], grupo: t.g, pos: 3 })).sort(compararCruzado).slice(0, f.terceros) : [];
+    /* Dúos que no se presentaron: no cuentan para los mejores terceros; el siguiente mejor tercero ocupa su lugar */
+    const AUSENTES = ["Mauricio León y Jeanpaul"];
+    const fuera = new Set((cfg.equipos || []).filter(e => AUSENTES.includes(e.nombre)).map(e => e.id));
+    const terceros = f.terceros ? tablas.map(t => ({ ...t.filas[2], grupo: t.g, pos: 3 })).filter(x => !fuera.has(x.id)).sort(compararCruzado).slice(0, f.terceros) : [];
     /* Con 12 dúos el orden es por rendimiento entre todos los grupos: el mejor de todos juega contra el peor clasificado */
     if (f.id === "12") return { semillas: primeros.concat(segundos, terceros).sort(compararCruzado), segundos, tablas };
     return { semillas: primeros.concat(segundos.slice(0, f.segundos), terceros), segundos, tablas };
